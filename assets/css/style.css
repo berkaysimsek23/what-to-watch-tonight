@@ -1,1332 +1,1406 @@
 /* ===================================================================
-   STYLE.CSS — The shared design file of the site (EXTERNAL CSS)
-   All pages use this file with a <link> tag.
+   STYLE.CSS — the shared design file of the site (EXTERNAL CSS)
+   All four pages use this file with a <link> tag.
+   Idea: a dark cinema. Black walls, bright posters, red for the
+   important things (like the red seats and the "on air" light),
+   green only for "saved" and "done".
    =================================================================== */
 
-/* ---------- 1) COLORS AND GENERAL SETTINGS ---------- */
-/* CSS variables: to manage the colors from one place */
+
+/* ---------- 1) COLOURS, FONTS AND BASIC SETTINGS ---------- */
+/* CSS variables: we write a colour once and use its name everywhere. */
 :root {
-  --bg: #101823;          /* page background */
-  --surface: #192533;     /* card and box background */
-  --surface-light: #243445;
-  --text: #eef6fc;        /* main text color */
-  --text-muted: #b8cada;  /* muted text color */
-  --accent: #91d5f5;      /* accent color (ice blue) */
-  --accent-dark: #70bce1;
-  --border: #344c60;
-  --paper: #dfeef6;       /* paper color for the cinema ticket */
-  --ink: #203547;         /* dark text on the ticket */
-  --radius: 12px;
-  --accent-text: var(--accent);   /* the accent color when used for text */
-  --error: #ff8a94;               /* error messages */
-  --navbar-bg: rgba(25, 37, 51, 0.92);
-  --panel-start: #203449;         /* start color of the big gradient panels */
-  --glow-blue: rgba(88, 157, 204, 0.14);
-  --glow-ice: rgba(223, 238, 246, 0.06);
-  --shadow-color: rgba(0, 0, 0, 0.45);
-  color-scheme: dark;     /* make the browser scrollbar and select boxes dark too */
+  --bg: #101113;          /* almost black: the page */
+  --bg-rgb: 16, 17, 19;   /* the same colour as numbers, for see-through layers */
+  --bg-raised: #1b1d20;   /* dark grey: cards, the detail window */
+  --surface: #24272b;     /* a little lighter: inputs and hover rows */
+  --line: #2c2f34;        /* thin lines between parts */
+  --line-strong: #74787f; /* borders of inputs and buttons (3:1 contrast) */
+  --text: #f2f0eb;        /* off-white text */
+  --muted: #b8b4ac;       /* light grey, quieter text */
+
+  --red: #d7263d;         /* main colour: important buttons and selected things */
+  --red-hover: #b81d33;   /* darker red on hover: white text stays readable */
+  --red-text: #ff6b75;    /* a lighter red that is easy to read on black */
+  --green: #3ccf7a;       /* second colour: only for "saved" and "done" */
+
+  --paper: #f2f0eb;       /* the cinema ticket and the "How it works" band */
+  --ink: #141516;         /* dark text on paper and on green */
+  --ink-muted: #4a4d52;   /* quieter text on paper */
+  --ink-red: #b3172c;     /* red on paper */
+
+  --font-display: "Big Shoulders", "Arial Narrow", sans-serif;  /* headings */
+  --font-body: "Schibsted Grotesk", Arial, sans-serif;           /* normal text */
+  --font-note: "Newsreader", Georgia, serif;                    /* watching notes */
+
+  --page-width: 1200px;
+  --radius: 6px;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);   /* one deep shadow for posters and cards */
+  color-scheme: dark;     /* dark scrollbars and select menus */
 }
 
-/* Box model: include padding and border in the width */
+/* Box model: padding and border are part of the width */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html { scroll-behavior: smooth; }   /* smooth scrolling for links inside the page */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
-/* Safety: nothing can stick out to the side and make a horizontal scrollbar. */
+/* Nothing can stick out to the side and make a horizontal scrollbar */
 html, body { overflow-x: clip; }
 
 body {
-  font-family: "Poppins", Arial, sans-serif; /* Google Fonts */
-  /* A ice blue and warm glow at the top, a plain dark color below */
-  background:
-    radial-gradient(700px circle at 15% 0%, var(--glow-blue), transparent 100%),
-    radial-gradient(600px circle at 90% 0%, var(--glow-ice), transparent 100%),
-    var(--bg);
-  background-repeat: no-repeat;
-  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
   line-height: 1.6;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-main {
-  max-width: 1200px;
-  margin: 0 auto;      /* center the page */
-  padding: 0 16px;
-}
-
-h1 { font-size: 2.2rem; margin-bottom: 8px; line-height: 1.2; }
-h2 { font-size: 1.5rem; margin-bottom: 16px; }
-h3 { font-size: 1.05rem; }
-
-.section { padding: 48px 0; }
-
-/* Quiet line on the left of section titles */
-.section > h2 {
-  border-left: 4px solid var(--border);
-  padding-left: 12px;
-}
-
-.accent { color: var(--accent-text); }   /* word highlighted in ice blue */
-.muted { color: var(--text-muted); margin-bottom: 20px; }
-
-
-/* ---------- 2) NAVBAR ---------- */
-.navbar {
-  display: flex;                 /* FLEXBOX: put the items side by side */
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;               /* move to the next line if it does not fit */
-  gap: 12px 24px;
-  padding: 14px 24px;
-  background: var(--navbar-bg);   /* semi-transparent background */
-  backdrop-filter: blur(10px);          /* blur the content behind */
-  border-bottom: 1px solid var(--border);
-  position: sticky;              /* stays at the top when the page scrolls */
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-.logo i { color: var(--accent-text); }
-
-.nav-links {
-  display: flex;
-  gap: 20px;
-}
-
-.nav-links a {
-  color: var(--text-muted);
-  border-bottom: 2px solid transparent;
-  padding-bottom: 2px;
-  transition: color 0.2s;
-}
-
-/* Hover effect: the color changes when the mouse is over it */
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--text);
-  border-bottom-color: var(--accent);
-}
-
-.nav-search {
-  display: flex;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.nav-search input {
-  background: transparent;
-  border: none;
-  color: var(--text);
-  padding: 8px 14px;
-  width: 150px;
-  font-family: inherit;
-}
-
-.nav-search button {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  padding: 0 14px;
-  cursor: pointer;
-}
-
-.nav-search button:hover { color: var(--accent-text); }
-
-.social-icons {
-  display: flex;
-  gap: 14px;
-  font-size: 1.1rem;
-}
-
-.social-icons a { color: var(--text-muted); transition: color 0.2s; }
-.social-icons a:hover { color: var(--accent-text); }
-
-
-/* ---------- 3) BUTTONS ---------- */
-.btn {
-  display: inline-block;
-  background: var(--accent);
-  color: #111;
-  border: 2px solid var(--accent);
-  border-radius: 999px;
-  padding: 10px 24px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-
-/* Hover: the button moves up a little and glows */
-.btn:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(145, 213, 245, 0.20);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border);
-}
-
-.btn-outline:hover {
-  background: var(--surface-light);
-  border-color: var(--accent);
-  box-shadow: none;
-}
-
-
-/* ---------- 4) HOME: HERO ---------- */
-.hero {
-  display: grid;                 /* GRID: text on the left, image on the right */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: 40px;
-  padding: 48px;
-  margin-top: 24px;
-  background: linear-gradient(135deg, var(--panel-start), var(--surface) 55%);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-}
-
-/* Small label above the title */
-.hero-label {
-  display: inline-block;
-  background: rgba(145, 213, 245, 0.10);
-  color: var(--accent-text);
-  border-radius: 999px;
-  padding: 4px 14px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.hero h1 { font-size: 3.2rem; line-height: 1.15; }
-
-.hero p {
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  margin: 16px 0 28px;
-}
-
-.hero .btn { margin: 0 8px 8px 0; }
-
-.hero-image {
-  width: 100%;                   /* the image fills its own column */
-  height: auto;
-  border-radius: var(--radius);
-  display: block;
-  box-shadow: 0 20px 50px var(--shadow-color);   /* shadow under the image */
-}
-
-
-/* ---------- 4b) HOME: FIND YOUR MATCH FORM ---------- */
-.match-form {
-  display: flex;                 /* FLEXBOX: questions side by side */
-  flex-wrap: wrap;
-  align-items: flex-end;         /* keep the button aligned with the boxes */
-  gap: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-bottom: 20px;
-}
-
-.match-form div {
-  flex: 1;
-  min-width: 200px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.match-form label { font-size: 0.9rem; font-weight: 600; }
-
-.match-form select {
   background: var(--bg);
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-family: inherit;
-  font-size: 1rem;
+  scrollbar-color: var(--line-strong) var(--bg);
 }
 
+img { display: block; max-width: 100%; height: auto; }
 
-/* ---------- 5) CARDS ---------- */
-.card-grid {
-  display: grid;                 /* GRID: row and column layout */
-  grid-template-columns: repeat(5, minmax(0, 1fr));  /* 5 equal columns; minmax(0, ...) lets a column shrink, so a long title or image cannot push it wider */
-  gap: 20px;
+a { color: inherit; }
+
+/* Headings use the tall, narrow cinema-sign font */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
-.card {
-  display: flex;                 /* FLEXBOX: image on top, text below */
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;              /* hide the image that goes over the corners */
-  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-  animation: fade-up 0.4s ease;  /* the card appears from below when it comes to the screen */
+h1 { font-size: clamp(2.8rem, 5vw, 4.4rem); }
+h2 { font-size: clamp(2.1rem, 3.4vw, 3rem); }
+h3 { font-size: 1.35rem; }
+
+p { text-wrap: pretty; }
+
+::selection { background: var(--red); color: #ffffff; }
+
+/* Keyboard users see a clear ring on the element in focus */
+:focus-visible {
+  outline: 2px solid var(--red-text);
+  outline-offset: 3px;
 }
 
-/* Hover: the card moves up, its border turns yellow, and a shadow appears */
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--accent);
-  box-shadow: 0 14px 30px var(--shadow-color);
-}
-
-/* Hover: the image in the card grows a little */
-.card:hover .poster { transform: scale(1.06); }
-
-/* Animation: start transparent and lower, end visible and in place */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;                       /* fill the remaining space: cards get the same height */
-  padding: 16px;
-}
-
-.card-meta { color: var(--text-muted); font-size: 0.85rem; }
-.card-summary { color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; margin: 8px 0 14px; }
-
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;              /* push the bottom row to the bottom of the card */
-}
-
-.tag {
-  background: var(--surface-light);
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  padding: 2px 10px;
-  border-radius: 999px;
-}
-
-.rating {
-  color: var(--text);
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-/* Keep ratings clear without using the main button color. */
-.rating i { color: #d8b57a; }
-
-/* Poster: the movie poster image (in the assets/images/posters folder) */
-.poster {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;           /* poster ratio: 2 units wide, 3 units high */
-  object-fit: cover;             /* fit the image in the box without stretching it, crop the extra part */
-  transition: transform 0.4s;    /* make the grow movement smooth */
-}
-
-
-/* ---------- 6) HOME: HOW IT WORKS ---------- */
-.steps {
-  display: flex;                 /* FLEXBOX: 3 boxes side by side */
-  gap: 20px;
-}
-
-.step {
-  flex: 1;                       /* boxes have equal width */
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 28px 24px;
-  text-align: center;
-  transition: border-color 0.25s, transform 0.25s;
-}
-
-.step:hover {
-  border-color: var(--accent);
-  transform: translateY(-4px);
-}
-
-/* Icon: inside a quiet round box */
-.step i {
-  width: 64px;
-  height: 64px;
-  line-height: 64px;             /* center the icon vertically */
-  border-radius: 50%;
-  background: var(--surface-light);
-  font-size: 1.5rem;
-  color: var(--text-muted);
-  margin-bottom: 14px;
-}
-
-.step p { color: var(--text-muted); font-size: 0.9rem; }
-
-
-/* ---------- 7) DISCOVER: FILTERS ---------- */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.filters input,
-.filters select {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 10px 16px;
-  font-family: inherit;
-  font-size: 0.95rem;
-}
-
-.filters input {
-  flex: 1;
-  min-width: 200px;
-}
-
-.type-buttons {
-  display: flex;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 4px;
-}
-
-.type-btn {
-  background: transparent;
-  color: var(--text-muted);
-  border: none;
-  border-radius: 999px;
-  padding: 6px 16px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-
-.type-btn:hover { color: var(--text); }
-
-.type-btn.selected {
-  background: var(--accent);
-  color: #111;
-  font-weight: 600;
-}
-
-.empty-message {
-  grid-column: 1 / -1;           /* cover all the columns */
-  text-align: center;
-  color: var(--text-muted);
-  padding: 40px 0;
-}
-
-
-/* ---------- 8) ABOUT ---------- */
-#about article p { margin-bottom: 14px; }
-#about article h2 { margin-top: 20px; }
-.fact-box h3 { margin-bottom: 14px; }
-.fact-box i { color: var(--text-muted); width: 24px; }
-
-
-/* ---------- 9) FORMS (Contact) ---------- */
-.contact-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;  /* 2 equal columns */
-  gap: 32px;
-}
-
-.contact-info p { margin-bottom: 12px; }
-.contact-info i { color: var(--text-muted); width: 24px; }
-.mail-link:hover { color: var(--accent-text); text-decoration: underline; }
-
-.contact-form {
-  display: flex;
-  flex-direction: column;        /* put the items one below the other */
-  gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-
-.form-row {
-  display: flex;
-  gap: 12px;
-}
-
-.form-row div {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.contact-form label { font-size: 0.9rem; font-weight: 600; }
-
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-family: inherit;
-  font-size: 1rem;
-  margin-bottom: 8px;
-  width: 100%;
-}
-
-/* Focus: yellow outline when the box is clicked */
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.form-buttons {
-  display: flex;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-#form-result {
-  color: var(--accent-text);
-  font-weight: 600;
-  margin-top: 8px;
-}
-
-.map {
-  width: 100%;
-  height: 350px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-/* ---------- 10) FOOTER ---------- */
-.footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  margin-top: 40px;
-  padding: 32px 24px 16px;
-}
-
-.footer-columns {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.footer h4 { margin-bottom: 10px; }
-.footer h4 i { color: var(--text-muted); }
-
-.footer p,
-.footer a {
-  display: block;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 6px;
-}
-
-.footer a:hover { color: var(--accent-text); }
-
-/* TMDB credit: the source of the posters */
-.tmdb-credit {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  max-width: 1200px;
-  margin: 20px auto 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.tmdb-credit img { height: 14px; }
-.tmdb-credit a { display: inline; margin: 0; text-decoration: underline; }
-
-.footer-bottom {
-  text-align: center;
-  border-top: 1px solid var(--border);
-  margin-top: 20px;
-  padding-top: 16px;
-}
-
-
-/* ---------- 10b) DETAIL WINDOW (dialog) ---------- */
-.card { cursor: pointer; }       /* make the card look clickable */
-
-.detail-dialog {
-  width: min(720px, 92vw);       /* at most 720px, 92% of the screen on small screens */
-  max-height: 90vh;
-  margin: auto;                  /* stay in the middle of the screen */
-  padding: 0;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow-y: auto;
-}
-
-/* Dark layer behind the window */
-.detail-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.7);
-}
-
-.dialog-close {
-  position: absolute;            /* fix it to the top right corner of the window */
-  top: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #ffffff;
-  border: none;
-  border-radius: 50%;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.dialog-close:hover { background: var(--accent); color: #111; }
-
-/* Inside the window: poster on the left, information on the right */
-#detail-content {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-}
-
-.detail-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 3;           /* same shape as the posters on the cards, so nothing is cut */
-  object-fit: contain;           /* show the whole poster, never crop the sides */
-  align-self: start;             /* keep the poster's own height instead of stretching to the text height */
-  position: sticky;              /* the poster stays in view while the window scrolls */
-  top: 0;
-}
-
-.detail-body { padding: 20px 24px 24px; }
-.detail-body h2 { margin-bottom: 4px; }
-.detail-body h3 { margin: 18px 0 6px; color: var(--text); }
-
-.cast-list {
-  display: flex;                 /* FLEXBOX: names side by side */
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-}
-
-.cast-list li {
-  background: var(--surface-light);
-  border-radius: 999px;
-  padding: 4px 14px;
-  font-size: 0.9rem;
-}
-
-.detail-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.detail-body .muted { margin-bottom: 12px; font-size: 0.9rem; }
-
-
-/* ---------- 10c) FAVORITE (HEART) BUTTON ---------- */
-.card { position: relative; }    /* position the heart button relative to the card corner */
-
-.fav-btn {
-  position: absolute;            /* place it at the top right corner of the card */
-  top: 10px;
-  right: 10px;
-  width: 38px;
-  height: 38px;
-  background: rgba(0, 0, 0, 0.65);
-  color: #ffffff;
-  border: none;
-  border-radius: 50%;            /* fully round */
-  font-size: 1rem;
-  cursor: pointer;
-  transition: transform 0.2s, color 0.2s;
-}
-
-.fav-btn:hover { transform: scale(1.15); }
-
-/* Content added to favorites: the heart turns red */
-.fav-btn.active { color: #ff4d6d; }
-
-.type-btn i { font-size: 0.8rem; }
-
-
-
-/* ---------- 10d) PAGE BUTTONS (1, 2, 3 ...) ---------- */
-.pagination {
-  display: flex;
-  justify-content: center;       /* center the buttons */
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 32px;
-}
-
-.page-btn {
-  min-width: 44px;               /* big enough to tap on a phone */
-  height: 44px;
-  padding: 0 12px;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.page-btn:hover:not(:disabled) { border-color: var(--accent); }
-.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-/* The page the user is on: yellow */
-.page-btn.active {
-  background: var(--accent);
-  color: #111111;
-  border-color: var(--accent);
-}
-
-/* When we scroll to the result count, keep it below the sticky navbar */
-#result-count { scroll-margin-top: 90px; }
-
-
-/* ---------- 10e) BACK TO TOP BUTTON ---------- */
-.top-btn {
-  position: fixed;               /* stays in the same place on the screen even when the page scrolls */
-  bottom: 24px;
-  right: 24px;
-  width: 48px;
-  height: 48px;
-  background: var(--accent);
-  color: #111;
-  border: none;
-  border-radius: 50%;
-  font-size: 1.1rem;
-  cursor: pointer;
-  box-shadow: 0 6px 18px var(--shadow-color);
-  opacity: 0;                    /* invisible at the start */
-  pointer-events: none;          /* cannot be clicked while invisible */
-  transition: opacity 0.3s, transform 0.2s;
-  z-index: 9;
-}
-
-/* The button becomes visible when JavaScript adds the "show" class */
-.top-btn.show {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.top-btn:hover { transform: translateY(-3px); }
-
-
-/* ---------- 11) RESPONSIVE DESIGN (Media Queries) ---------- */
-
-/* Small laptop: 1100px and below */
-@media (max-width: 1100px) {
-  .card-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* Tablet: 900px and below */
-@media (max-width: 900px) {
-  .card-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Mobile: 768px and below */
-@media (max-width: 768px) {
-  .navbar {
-    justify-content: center;
-  }
-
-  /* Make the menu links smaller and move them to the next line if they do not fit */
-  .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 14px;
-    font-size: 0.9rem;
-  }
-
-  .nav-search input { width: 180px; }
-
-  /* Hero: text and image one below the other */
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    text-align: center;
-    padding: 32px 16px;
-  }
-
-  .hero h1 { font-size: 2.2rem; }
-  .hero .btn { margin: 0 4px 8px; }
-
-  h1 { font-size: 1.8rem; }
-  .section { padding: 32px 0; }
-
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-
-  .steps { flex-direction: column; }
-
-  .contact-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Small phone: 480px and below */
-@media (max-width: 480px) {
-  /* Keep cards in 2 columns; hide the summary (it is already visible when the card is clicked) */
-  .card-summary { display: none; }
-  .card-body { padding: 12px; }
-  .card-meta { margin-bottom: 10px; }
-
-  /* Detail window: poster on top, information below */
-  #detail-content { grid-template-columns: 1fr; }
-  .detail-image { width: 180px; height: auto; margin: 24px auto 0; border-radius: var(--radius); position: static; }
-
-  .form-row { flex-direction: column; gap: 0; }
-}
-
-
-/* ---------- DETAIL WINDOW: platform information ---------- */
-.watch-platforms {
-  display: flex;                 /* FLEXBOX: platform buttons side by side */
-  flex-wrap: wrap;
-  gap: 8px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-/* Platform link: a small clickable button */
-.platform-link {
-  border: 1px solid var(--accent);
-  color: var(--accent-text);
-  border-radius: 999px;
-  padding: 4px 14px;
-  font-size: 0.9rem;
-  transition: background 0.2s, color 0.2s;
-}
-
-/* Hover: the button turns yellow */
-.platform-link:hover {
-  background: var(--accent);
-  color: #111;
-}
-
-.watch-platforms i { color: var(--accent-text); margin-right: 6px; }
-
-/* Center incomplete rows in the five-title showcase. */
-@media (max-width: 1100px) {
-  #top-rated-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-  }
-
-  #top-rated-grid > .card {
-    flex: 0 0 calc((100% - 40px) / 3);
-    min-width: 0;
-  }
-}
-
-@media (max-width: 768px) {
-  #top-rated-grid > .card {
-    flex-basis: calc((100% - 20px) / 2);
-  }
-}
-
-@media (max-width: 480px) {
-  #top-rated-grid .card-footer {
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-}
-
-/* Tonight's match */
-.mood-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(18px,3vw,44px); }
-.mood-hero h1 { font-size: clamp(2rem,4vw,3.6rem); max-width: 16ch; }
-.mood-hero .hero-intro { margin: 12px 0 0; max-width: 46ch; }   /* hero intro sentence: right under the title, not too wide */
-.moods { border: 0; margin: 20px 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-.moods legend { margin-bottom: 8px; font-weight: 600; }
-.moods label { position: relative; cursor: pointer; }
-.moods input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.moods span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); }
-.moods span::after { content: ""; width: 1em; margin-left: 4px; }
-.moods input:checked + span { color: var(--accent-text); border-color: var(--accent); }
-.moods input:checked + span::after { content: "✓"; }
-.moods input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
-.pick-filters, .pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.pick-filters { margin-bottom: 16px; }
-.pick-filters label { display: grid; gap: 4px; font-size: .88rem; }
-.pick-filters select { min-height: 44px; padding: 4px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
-.mood-hero .btn { margin: 0; }
-.surprise-link { background: none; border: 0; font: inherit; color: var(--text-muted); cursor: pointer; min-height: 44px; }
-.surprise-link:hover { color: var(--accent-text); text-decoration: underline; }
-#match-results { scroll-margin-block: 28vh; }
-.tonight-pick { display: grid; grid-template-columns: minmax(75px,.8fr) minmax(0,1fr); gap: 16px; align-items: center; text-align: left; }
-.tonight-pick img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 10px; }
-.tonight-pick h2 { line-height: 1.2; margin: 4px 0; }
-.tonight-pick .pick-label { color: var(--accent-text); text-transform: uppercase; font-size: .8rem; font-weight: 700; letter-spacing: .09em; margin: 0; }
-.tonight-pick .card-meta { font-size: .9rem; margin: 6px 0; }
-.tonight-pick .pick-reason { font-size: 1rem; margin: 12px 0; }
-.poster-frame { position: relative; aspect-ratio: 2/3; overflow: hidden; }
-.poster-frame .poster { height: 100%; }
-.poster-frame .fav-btn { width: 44px; height: 44px; }
-.card-footer { flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 12px; }
-.card-title { background: none; padding: 0; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-@media (max-width: 768px) {
-  .mood-hero { grid-template-columns: minmax(0, 1fr); text-align: left; padding: 20px 16px; }
-  .tonight-pick { max-width: 480px; }
-}
-
-.menu-toggle { display: none; }
-@media (max-width: 768px) {
-  .navbar { justify-content: space-between; gap: 6px; padding: 6px 12px; }
-  .navbar .logo { font-size: 1rem; }
-  .menu-toggle:not([hidden]) { display: block; min-height: 44px; min-width: 60px; font: inherit; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
-  .menu-toggle:not([hidden])[aria-expanded="false"] ~ * { display: none; }
-  .navbar .nav-links { width: 100%; justify-content: flex-start; gap: 4px 12px; }
-  .navbar .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .navbar .social-icons { display: flex; gap: 12px; }
-  .navbar .menu-toggle:not([hidden])[aria-expanded="false"] ~ .social-icons { display: none; }
-}
-
-
-/* ===================================================================
-   12) NEW FEATURES: duration filter, Before you watch, Did you know?, Genre Spotlight
-   =================================================================== */
-
-/* Hide text visually but keep it for screen readers (used for the duration label). */
+/* Hide text on the screen but keep it for screen readers */
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip: rect(0 0 0 0);
   white-space: nowrap;
-  border: 0;
 }
 
-/* "Before you watch": small pills, like the cast list. */
-.info-list {
+
+/* ---------- 2) PAGE LAYOUT ---------- */
+main {
+  max-width: var(--page-width);
+  margin: 0 auto;            /* centre the page */
+  padding: 0 24px;
+}
+
+/* Every section starts with a thin line */
+.section {
+  padding: 72px 0;
+  border-top: 1px solid var(--line);
+}
+
+main > .section:first-child { border-top: none; }
+
+.section h2 { margin-bottom: 16px; }
+
+/* Full-width bands: the colour goes from one edge of the screen to the other,
+   but the text stays in the page column. ::before is the coloured layer behind. */
+.band { position: relative; isolation: isolate; border-top: none; }
+
+/* These backgrounds reach both edges of the screen. */
+.band::before, .poster-wall, .hero::after, .page-head::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+}
+
+.band::before {
+  content: "";
+  z-index: -1;
+}
+
+/* POSTER WALL: many posters behind a page header, like the wall of a cinema lobby.
+   A dark layer (::after) sits on top of it, so the text stays easy to read. */
+.hero, .page-head { position: relative; isolation: isolate; }
+
+.poster-wall {
+  z-index: -2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  align-content: center;
+  overflow: hidden;
+}
+
+.poster-wall img, .ticket-posters img, .tonight-pick img,
+.top-row img, .spotlight-posters img, .poster, .detail-image {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.poster-wall img { border-radius: 4px; }
+
+/* Every second poster is a little lower, so the wall does not look like a table */
+.poster-wall img:nth-child(even) { margin-top: 48px; }
+
+.hero-wall { grid-template-columns: repeat(8, minmax(0, 1fr)); align-content: start; top: -40px; }
+
+/* The dark layer: solid black on the left (behind the text), see-through on the right */
+.hero::after,
+.page-head::after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--bg), rgba(var(--bg-rgb), 0) 35%),
+    linear-gradient(to right, var(--bg) 40%, rgba(var(--bg-rgb), 0.7) 62%, rgba(var(--bg-rgb), 0.25));
+}
+
+/* The heading and first sentence of Discover, About and Contact */
+.page-head { padding: 40px 0 56px; margin-bottom: 32px; }
+.page-head > * { max-width: 760px; }
+.page-head > .poster-wall { max-width: none; }
+.page-head h1 { font-size: clamp(3rem, 6vw, 5.4rem); margin-bottom: 12px; }
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* A list with an icon in front of each line (About and Contact) */
+.plain-list { list-style: none; }
+
+.plain-list li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.info-list li {
-  background: var(--surface-light);
-  border-radius: 999px;
-  padding: 4px 14px;
+.plain-list i { color: var(--red-text); width: 18px; text-align: center; flex-shrink: 0; }
+
+
+/* ---------- 3) NAVBAR (sticky: it stays at the top while we scroll) ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;             /* FLEXBOX: logo, links, search and icons in one row */
+  align-items: center;
+  gap: 24px;
+  padding: 12px max(24px, calc((100% - var(--page-width)) / 2 + 24px));
+  background: rgba(var(--bg-rgb), 0.92);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-right: auto;        /* push everything else to the right */
+  flex-shrink: 0;
+}
+
+.nav-links { display: flex; gap: 20px; }
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 6px 0;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+/* Hover and the current page: the link becomes light and gets a red line under it */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+  border-bottom-color: var(--red);
+}
+
+.nav-search {
+  display: flex;
+  flex: 0 1 220px;
+  min-width: 150px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.nav-search:focus-within { border-color: var(--red-text); }
+
+.nav-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font: inherit;
   font-size: 0.9rem;
 }
 
-.info-list strong {
-  color: var(--accent-text);
-  font-weight: 600;
+.nav-search button {
+  width: 40px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
 }
 
-/* "Did you know?": one fact with a yellow line on the left. */
-.did-you-know {
-  border-left: 3px solid var(--accent);
-  padding-left: 12px;
-  color: var(--text-muted);
-}
+.nav-search button:hover { color: var(--red-text); }
 
-/* Genre Spotlight: text on the left, three posters on the right. */
-.spotlight {
+.social-icons { display: flex; gap: 4px; }
+
+.social-icons a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--muted);
+  border-radius: 50%;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.social-icons a:hover { color: var(--text); background: var(--surface); }
+
+/* The Menu button is only shown on small screens (see section 18) */
+.menu-toggle { display: none; }
+
+
+/* ---------- 4) BUTTONS AND FORM BOXES ---------- */
+/* Main button: red, like the light over a cinema door */
+.btn {
+  display: inline-flex;
   align-items: center;
-  gap: 32px;
-  margin: 32px 0;
-  padding: 32px;
-  background: linear-gradient(135deg, var(--panel-start), var(--surface) 60%);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 22px;
+  background: var(--red);
+  color: #ffffff;
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(215, 38, 61, 0.3);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
 }
 
-.spotlight-text h2 {
+/* Hover: the button gets darker and moves up a little */
+.btn:hover { background: var(--red-hover); border-color: var(--red-hover); transform: translateY(-2px); }
+
+/* Outline button: only a border, for the second choice */
+.btn-outline { background: transparent; color: var(--text); border-color: var(--line-strong); box-shadow: none; }
+.btn-outline:hover { background: var(--surface); border-color: var(--text); }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* Text button: looks like a link (Surprise me on the home page) */
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.btn-text:hover { color: var(--red-text); text-decoration-color: var(--red-text); }
+
+.link-arrow {
+  color: var(--red-text);
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+
+.link-arrow:hover { color: var(--text); }
+
+/* All select boxes of the site */
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font: inherit;
+  cursor: pointer;
+}
+
+select:hover { border-color: var(--text); }
+
+
+/* ---------- 5) HOME: HEADER WITH THE MOOD FORM ---------- */
+.hero {
+  display: grid;             /* GRID: the form on the left, the ticket on the right */
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 64px;
+  align-items: center;
+  padding: 40px 0 72px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 5.4vw, 5.2rem);
+  line-height: 0.95;
+  max-width: 13ch;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);   /* keeps the text clear over the posters */
+}
+
+.hero-intro {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 48ch;
+  margin: 20px 0 26px;
+}
+
+/* Small step names: "1. Your mood", "2. Movie or series", ... */
+.moods legend,
+.pick-filters label {
+  font-size: 0.9rem;
+  color: var(--muted);
   margin-bottom: 8px;
-  font-size: 2rem;
 }
 
-.spotlight-text p {
-  margin-bottom: 20px;
-  color: var(--text-muted);
+/* GRID: the four mood buttons in two columns */
+.moods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border: none;
 }
 
-.spotlight-posters {
+.moods legend { padding: 0; }
+
+.moods label { position: relative; cursor: pointer; }
+
+/* The real radio button is hidden; the <span> next to it is the button we see */
+.moods input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.moods span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 16px;
+  background: rgba(var(--bg-rgb), 0.85);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.moods i { color: var(--red-text); font-size: 1.3rem; width: 24px; text-align: center; }
+
+.moods label:hover span { border-color: var(--text); transform: translateY(-3px); }
+
+/* The chosen mood: red background, white text and a check mark (not only colour) */
+.moods input:checked + span { background: var(--red); border-color: var(--red); color: #ffffff; }
+.moods input:checked + span i { color: #ffffff; }
+.moods input:checked + span::after { content: "✓"; margin-left: auto; font-size: 1.1rem; }
+.moods input:focus-visible + span { outline: 2px solid var(--red-text); outline-offset: 3px; }
+
+.pick-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.pick-filters label { display: grid; gap: 6px; margin: 0; }
+
+.pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+
+
+/* ---------- 6) THE CINEMA TICKET (the picture in the header) ---------- */
+#match-results { outline: none; position: relative; }
+
+/* A small red light behind the ticket, like a lamp in a dark room */
+#match-results::before {
+  content: "";
+  position: absolute;
+  inset: -10% -10%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(215, 38, 61, 0.28), transparent);
+}
+
+.cinema-ticket {
+  max-width: 500px;
+  margin-left: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transform: rotate(1.5deg);         /* a ticket lying a little crooked on the table */
+  transition: transform 0.4s ease;
+}
+
+/* Hover: the ticket lies straight and comes up a little */
+.cinema-ticket:hover { transform: rotate(0deg) translateY(-6px); }
+
+.ticket-main { padding: 24px 24px 20px; }
+
+/* GRID: three posters side by side, the middle one a little higher */
+.ticket-posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.ticket-posters img { border-radius: 3px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); }
+.ticket-posters img:nth-child(2) { margin-bottom: 18px; }
+
+.cinema-ticket figcaption { margin-top: 16px; font-size: 0.95rem; color: var(--ink-muted); }
+
+.cinema-ticket figcaption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+/* Screen, Time, Seat: printed fields like on a real ticket */
+.ticket-info {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 21, 22, 0.2);
 }
 
-.spotlight-posters img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
-  box-shadow: 0 12px 30px var(--shadow-color);
-  transition: transform 0.25s;
-}
+.ticket-info dt { font-size: 0.8rem; color: var(--ink-muted); }
+.ticket-info dd { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; line-height: 1.1; }
 
-/* The middle poster sits a little higher. */
-.spotlight-posters img:nth-child(2) {
-  transform: translateY(-12px);
-}
-
-.spotlight-posters img:hover {
-  transform: translateY(-6px);
-}
-
-@media (max-width: 768px) {
-  .spotlight {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 20px 16px;
-  }
-
-  .spotlight-posters {
-    max-width: 420px;
-  }
-}
-
-
-/* ---------- 16) NAVBAR LINKS TO HOME PAGE SECTIONS ---------- */
-/* When a link jumps to a section, keep the section title below the sticky navbar */
-section[id] { scroll-margin-top: 90px; }
-
-/* ---------- 17) NAVBAR ON MEDIUM SCREENS ---------- */
-/* The navbar has 6 links now, so on laptop and tablet widths it is made more compact. */
-@media (min-width: 1001px) and (max-width: 1280px) {
-  .navbar { gap: 12px 16px; padding: 12px 16px; }
-  .nav-links { gap: 12px; font-size: 0.9rem; }
-  .nav-search input { width: 110px; }
-  .logo { font-size: 1rem; }
-}
-
-/* On a small tablet the links move to their own row under the logo, search and icons. */
-@media (min-width: 769px) and (max-width: 1000px) {
-  .navbar { gap: 8px 16px; padding: 10px 16px; }
-  .nav-links { order: 3; width: 100%; justify-content: center; gap: 6px 20px; }
-}
-
-/* ---------- 19) VISUAL POLISH ---------- */
-/* A simple cinema ticket gives the opening image a catalogue-specific identity. */
-.cinema-ticket {
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 20px 40px var(--shadow-color);
-}
-.ticket-heading, .ticket-stub {
+/* The stub: the part you tear off, after a dashed line */
+.ticket-stub {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 18px 22px;
-  font-size: .75rem;
+  padding: 14px 24px;
+  border-top: 2px dashed rgba(20, 21, 22, 0.35);
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: .12em;
-  color: var(--ink);
+  color: var(--ink-red);
 }
-/* Three full posters overlap slightly, with the middle poster in front. */
-.ticket-posters { display: flex; align-items: center; padding: 26px 28px 18px; }
-.ticket-posters img {
-  width: 36%;
-  height: auto;
-  aspect-ratio: 2 / 3;
-  border-radius: 8px;
-  box-shadow: 0 12px 24px var(--shadow-color);
-}
-.ticket-posters img:first-child { transform: rotate(-10deg); }
-.ticket-posters img:nth-child(2) { margin: 0 -4%; transform: translateY(-16px); z-index: 1; }
-.ticket-posters img:last-child { transform: rotate(10deg); }
-.cinema-ticket figcaption { padding: 16px 20px 24px; text-align: center; }
-.cinema-ticket figcaption strong { display: block; font-size: clamp(1rem, 1.6vw, 1.35rem); }
-.cinema-ticket figcaption span { display: block; margin-top: 6px; color: var(--ink); font-size: .8rem; }
-.ticket-stub { border-top: 1px dashed var(--ink); color: var(--ink); }
 
-/* A matching panel and a useful suggestion prompt balance the contact form. */
-.contact-info {
-  padding: 24px;
-  background: linear-gradient(135deg, var(--panel-start), var(--surface));
-  border: 1px solid var(--border);
+/* Two half circles cut into the ticket at the ends of the dashed line */
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.ticket-stub::before { left: -9px; }
+.ticket-stub::after { right: -9px; }
+
+.ticket-stub a { color: var(--ink); text-underline-offset: 4px; }
+.ticket-stub a:hover { color: var(--ink-red); }
+
+
+/* ---------- 7) HOME: THE CHOSEN TITLE ("tonight's pick") ---------- */
+/* The pick looks like a small cinema screen: dark card, red line on top */
+.tonight-pick,
+.pick-empty,
+.detail-dialog,
+.contact-form {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  border-radius: 0 0 var(--radius) var(--radius);   /* flat top under the red line */
+}
+
+.tonight-pick, .pick-empty, .detail-dialog { box-shadow: var(--shadow); }
+
+.tonight-pick {
+  display: grid;             /* GRID: poster on the left, text on the right */
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 24px;
+  align-items: start;
+  padding: 20px;
+}
+
+.tonight-pick img {
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.pick-mood { color: var(--red-text); font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+
+.tonight-pick h2 { font-size: clamp(2rem, 3vw, 2.6rem); margin-bottom: 10px; }
+
+/* The IMDb rating as a small badge with a star */
+.pick-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.pick-rating i { color: var(--red-text); }
+
+/* The watching note is set in a book font, with a red line on the left */
+.pick-note {
+  font-family: var(--font-note);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin: 18px 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--red);
+}
+
+.pick-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+/* No title fits the choices */
+.pick-empty { padding: 28px; }
+.pick-empty h2 { margin-bottom: 8px; }
+.pick-empty p { color: var(--muted); margin-bottom: 20px; }
+
+
+/* ---------- 8) SMALL TEXT UNDER TITLES (year, genre, rating) ---------- */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* A thin slash after every part except the last: 1994 / Drama
+   (it stays at the end of a line when the text wraps) */
+.card-meta > :not(:last-child)::after {
+  content: "/";
+  margin: 0 8px;
+  color: var(--line-strong);
+}
+
+.rating { color: var(--text); font-weight: 600; white-space: nowrap; }
+a.rating { color: var(--red-text); }
+
+/* The title of a card is a button, so it works with the keyboard too */
+.card-title {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+
+/* ---------- 9) HOME: TOP RATED (a numbered list) ---------- */
+.top-rated {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 64px;
+  align-items: start;
+}
+
+/* sticky: the heading stays in view while the list scrolls past */
+.section-intro { position: sticky; top: 96px; }
+
+.section-intro p { color: var(--muted); margin-bottom: 16px; max-width: 34ch; }
+
+.top-list { list-style: none; border-top: 1px solid var(--line); }
+
+.top-row {
+  display: grid;
+  grid-template-columns: 64px 72px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.top-row:hover { background: var(--bg-raised); }
+.top-row:hover .card-title { color: var(--red-text); }
+
+/* Big numbers with only an outline, like the letters on a cinema sign */
+.top-rank {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.6rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--red-text);
+  text-align: center;
+}
+
+.top-row img { width: 72px; border-radius: 3px; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); }
+
+.top-row h3 { font-family: var(--font-body); font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+
+
+/* ---------- 10) HOME: GENRE SPOTLIGHT (Mystery Night) ---------- */
+.spotlight {
+  padding: 100px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 64px;
+  align-items: center;
+}
+
+/* The band behind Mystery Night: a big, dark poster, like a cinema screen */
+.spotlight::before {
+  background:
+    linear-gradient(to right, rgba(var(--bg-rgb), 0.7), rgba(var(--bg-rgb), 0.95) 60%),
+    url("../images/posters/60.jpg") center 30% / cover;
+}
+
+/* Three posters in a row at different heights */
+.spotlight-posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.spotlight-posters img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+
+.spotlight-posters img:nth-child(2) { margin-top: 48px; }
+.spotlight-posters img:nth-child(3) { margin-top: 20px; }
+
+/* Hover: the poster under the mouse comes forward */
+.spotlight-posters img:hover { transform: translateY(-8px) scale(1.03); }
+
+.spotlight-text h2 { font-size: clamp(2.6rem, 4.4vw, 3.8rem); }
+.spotlight-text p { color: var(--muted); font-size: 1.1rem; max-width: 40ch; margin-bottom: 24px; }
+
+
+/* ---------- 11) HOME: HOW IT WORKS (printed on paper) ---------- */
+.how { padding: 80px 0; color: var(--ink); }
+.how::before { background: var(--paper); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  list-style: none;
+  margin-top: 12px;
+}
+
+.steps li { border-top: 2px solid var(--ink); padding-top: 16px; }
+
+/* The browser counts the items of an <ol>; ::before writes the number */
+.steps li::before {
+  content: counter(list-item);
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--ink-red);
+  margin-bottom: 10px;
+}
+
+.steps h3 { margin-bottom: 6px; }
+.steps p { color: var(--ink-muted); max-width: 32ch; }
+
+
+/* ---------- 12) DISCOVER: FILTERS, CARDS AND PAGES ---------- */
+/* The filters sit on a dark grey panel, so they are easy to find */
+.filters {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.contact-info > p { display: flex; align-items: baseline; gap: 10px; }
-.contact-info > p i { flex-shrink: 0; }
-.contact-info a { overflow-wrap: anywhere; }
-.contact-note { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
-.contact-note h3 { margin-bottom: 8px; }
-.contact-note p { color: var(--text-muted); }
-.contact-note .btn { margin-top: 8px; }
 
-/* On phones the top button has its own space after the footer, clear of text. */
-@media (max-width: 768px) {
-  .top-btn { position: static; display: block; margin: 20px auto; opacity: 1; pointer-events: auto; }
-  .ticket-heading, .ticket-stub { padding: 14px 16px; font-size: .7rem; letter-spacing: .07em; }
-  .contact-info { padding: 20px 16px; }
+.filter-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
 }
 
-/* "Top rated" rows stay even: no card is left alone in the last row. */
-/* Small laptop: the 5 cards fit in one row. */
-@media (min-width: 901px) and (max-width: 1100px) {
-  #top-rated-grid > .card { flex-basis: calc((100% - 80px) / 5); } /* 5 cards, 4 gaps of 20px */
+.search-field {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--muted);
 }
 
-/* Tablet: 4 cards in one row. */
-@media (min-width: 769px) and (max-width: 900px) {
-  #top-rated-grid > .card { flex-basis: calc((100% - 60px) / 4); } /* 4 cards, 3 gaps of 20px */
+.search-field:focus-within { border-color: var(--red-text); }
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  outline: none;
 }
 
-/* Tablet and phone: show 4 cards (one row of 4, or two rows of 2). */
-@media (max-width: 900px) {
-  #top-rated-grid .card:nth-child(5) { display: none; }
+/* All / Movies / Series / My list: four buttons joined together */
+.type-buttons {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
-/* Phones: the Discover filters sit in two even columns. */
-@media (max-width: 768px) {
-  .filters {
-    display: grid;                       /* GRID: two equal columns */
-    grid-template-columns: 1fr 1fr;
-  }
-  .filters input,
-  .type-buttons { grid-column: 1 / -1; } /* search box and type buttons use the full width */
-  .type-buttons { justify-content: space-between; } /* spread the four type buttons */
-  #discover-pick { white-space: nowrap; }          /* keep "Surprise me" on one line */
-  .filters select,
-  #discover-pick { width: 100%; }
-  #discover-pick { padding: 10px 12px; }
+.type-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  border-left: 1px solid var(--line-strong);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s;
 }
 
-/* ---------- 20) EYE-CATCHING EFFECTS (CSS only) ---------- */
-/* The hero panel appears from below when the page opens (the same fade-up animation as the cards). */
-.hero { animation: fade-up 0.6s ease; }
+.type-btn:first-child { border-left: none; }
+.type-btn:hover { background: var(--surface); }
+.type-btn.selected { background: var(--red); color: #ffffff; font-weight: 600; }
+.type-btn i { font-size: 0.85rem; }
 
-/* The cinema ticket floats up and down slowly. */
-@keyframes float {
-  50% { transform: translateY(-10px); }   /* halfway: 10px higher, then back down */
-}
-.cinema-ticket {
-  animation: float 4s ease-in-out infinite;
-  box-shadow: 0 20px 40px var(--shadow-color), 0 24px 60px rgba(145, 213, 245, 0.18); /* dark shadow + blue light below */
-}
-
-/* Hover on the ticket: the side posters open like a fan. */
-.ticket-posters img { transition: transform 0.4s; }
-.cinema-ticket:hover .ticket-posters img:first-child { transform: rotate(-15deg); }
-.cinema-ticket:hover .ticket-posters img:last-child  { transform: rotate(15deg); }
-
-/* Section titles get a blue line instead of a grey one. */
-.section > h2 { border-left-color: var(--accent); }
-
-/* Hover on a card: a soft blue light below it. */
-.card:hover { box-shadow: 0 14px 30px var(--shadow-color), 0 10px 28px rgba(145, 213, 245, 0.18); }
-
-/* Hover on a mood button: it moves up a little and its border turns blue. */
-.moods span { transition: transform 0.2s, border-color 0.2s; }
-.moods label:hover span { transform: translateY(-2px); border-color: var(--accent); }
-
-/* Some people turn off animations in their system settings; we respect that. */
-@media (prefers-reduced-motion: reduce) {
-  .hero, .cinema-ticket, .card { animation: none; }
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
 }
 
-/* ---------- 21) EVEN COOLER EFFECTS (CSS only) ---------- */
-/* "tonight?" shines: a moving gradient is painted only inside the letters. */
-@keyframes shine {
-  to { background-position: 200% center; }   /* move the gradient to the right */
-}
-.hero h1 .accent {
-  background: linear-gradient(90deg, var(--accent), #ffffff, var(--accent));
-  background-size: 200% auto;                /* the gradient is two times wider than the word */
-  -webkit-background-clip: text;             /* show the gradient only inside the text */
-  background-clip: text;
-  color: transparent;
-  animation: shine 3s linear infinite;
+.field { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+.field select { background: var(--bg); }
+
+.result-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  color: var(--muted);
+  padding: 20px 0 24px;
+  scroll-margin-top: 90px;   /* stay below the sticky navbar after a page change */
 }
 
-/* The Dexter label turns blood red on hover (dark red, so the white text is easy to read). */
-.hero-label { transition: background 0.3s, color 0.3s; }
-.hero-label:hover { background: #b3122e; color: #ffffff; }
+#result-count { color: var(--text); font-weight: 600; }
 
-/* The film icon in the logo turns around on hover. */
-.logo i { display: inline-block; transition: transform 0.5s; }
-.logo:hover i { transform: rotate(360deg); }
+/* GRID: as many poster columns as fit, each at least 170px wide */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 40px 24px;
+}
 
-/* Top rated: CSS counts the cards and writes #1, #2, #3... on the posters. */
-#top-rated-grid { counter-reset: rank; }            /* start counting from 0 */
-#top-rated-grid .card { counter-increment: rank; }  /* every card adds 1 */
-#top-rated-grid .poster-frame::before {
-  content: "#" counter(rank);                       /* write the number */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.poster-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 6px;
+  background: var(--bg-raised);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.poster { width: 100%; transition: transform 0.3s; }
+
+/* Hover: the card comes up, gets a shadow and the poster grows a little */
+.card:hover .poster-frame { transform: translateY(-6px); box-shadow: var(--shadow); }
+.card:hover .poster { transform: scale(1.05); }
+.card:hover .card-title { color: var(--red-text); }
+
+.card h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.35; }
+
+/* Type and rating sit at the bottom of every card, so a row stays even */
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The heart button on the poster */
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  background: rgba(var(--bg-rgb), 0.8);
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.fav-btn:hover { border-color: var(--green); color: var(--green); }
+
+/* In my list: a full green circle with a dark heart (a different shape, not only a colour) */
+.fav-btn.active { background: var(--green); color: var(--ink); }
+
+/* Message when no title fits the filters */
+.empty-message {
+  grid-column: 1 / -1;
+  padding: 40px 24px;
+  font-size: 1.15rem;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.page-btn {
+  min-width: 44px;
+  height: 44px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font: inherit;
+  cursor: pointer;
+}
+
+.page-btn:hover:not(:disabled) { background: var(--surface); }
+.page-btn.active { background: var(--red); border-color: var(--red); color: #ffffff; font-weight: 600; }
+.page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+
+/* ---------- 13) DETAIL WINDOW (<dialog>) ---------- */
+.detail-dialog {
+  width: min(880px, 94vw);
+  max-height: 90vh;
+  margin: auto;              /* in the middle of the screen */
+  color: var(--text);
+  overflow-y: auto;
+}
+
+/* The dark layer behind the window */
+.detail-dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
+
+/* A short fade when the window opens */
+.detail-dialog[open] { animation: open-window 0.25s ease-out; }
+
+@keyframes open-window {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.dialog-close {
   position: absolute;
   top: 10px;
-  left: 10px;
-  z-index: 1;
-  padding: 2px 12px;
-  background: var(--accent);
-  color: #111;
-  font-weight: 700;
-  border-radius: 999px;
+  right: 10px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
 }
 
-/* Spotlight posters turn a little when the mouse is over them. */
-.spotlight-posters img:first-child:hover { transform: rotate(-4deg) scale(1.05); }
-.spotlight-posters img:last-child:hover  { transform: rotate(4deg) scale(1.05); }
+.dialog-close:hover { border-color: var(--text); background: var(--surface); }
 
-/* No moving effects for people who turned animations off. */
-@media (prefers-reduced-motion: reduce) {
-  .hero h1 .accent { animation: none; }
-  .hero { animation: none; }
+/* Poster on the left, information on the right */
+#detail-content {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
 }
 
-/* ---------- 22) MORE SHINE (CSS only) ---------- */
-/* Main buttons: a blue gradient and a soft glow. */
-.btn:not(.btn-outline) {
-  background: linear-gradient(135deg, var(--accent), #c9ecfc);
-  box-shadow: 0 6px 18px rgba(145, 213, 245, 0.25);
+.detail-image {
+  width: 100%;
+  position: sticky;          /* the poster stays in view while the window scrolls */
+  top: 0;
 }
 
-/* The detail window opens with the same fade-up animation as the cards. */
-.detail-dialog[open] { animation: fade-up 0.3s ease; }
+.detail-body { padding: 28px 32px 32px; }
+.detail-body h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); margin: 0 48px 10px 0; }
 
-/* Browser parts in our colors: selected text, the typing cursor and the scrollbar. */
-::selection { background: var(--accent); color: #111; }
-html { caret-color: var(--accent); scrollbar-color: var(--border) var(--bg); }
-/* The grey hint text inside search boxes is light enough to read. */
-::placeholder { color: var(--text-muted); }
-/* The browser avoids leaving one word alone on the last line of a paragraph. */
-p { text-wrap: pretty; }
-
-/* The current page number has a soft blue light below it. */
-.page-btn.active { box-shadow: 0 6px 14px rgba(145, 213, 245, 0.3); }
-
-/* A blue line on top of the footer. */
-.footer { border-top: 2px solid var(--accent); }
-
-/* Hover on a poster card: the title turns blue. */
-.card:hover h3 { color: var(--accent-text); }
-
-/* ---------- 23) CINEMA SIGN FONT FOR TITLES ---------- */
-/* Titles use "Big Shoulders", a tall and narrow font like the signs on old cinemas.
-   The normal text stays in Poppins, so it is easy to read. */
-h1, h2, .logo, .cinema-ticket figcaption strong {
-  font-family: "Big Shoulders", "Poppins", Arial, sans-serif;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-}
-h1 { font-size: 2.8rem; line-height: 1.05; }
-h2 { font-size: 2rem; }
-.hero.mood-hero h1 { font-size: clamp(2.8rem, 5.5vw, 4.8rem); }  /* the big question is very big */
-.logo { font-size: 1.4rem; }
-.cinema-ticket figcaption strong { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
-
-/* ---------- 24) EFFECTS USED BY JAVASCRIPT (script.js, section 6) ---------- */
-/* The menu bar after scrolling: darker, with a shadow. */
-.navbar { transition: background 0.3s, box-shadow 0.3s; }
-.navbar.scrolled {
-  background: rgba(16, 24, 35, 0.97);
-  box-shadow: 0 6px 24px var(--shadow-color);
+/* Small headings: Summary, Cast, Where to watch ... */
+.detail-body h3 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 22px 0 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
-/* Sections start hidden and a little lower.
-   When JavaScript adds the "visible" class, they move into place. */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
-.reveal.visible { opacity: 1; transform: none; }
-
-/* Keyboard users see a clear blue ring on the button or link they are on. */
-a:focus-visible,
-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-/* No movement for people who turned animations off. */
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+.cast-list,
+.info-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 20px;
+  list-style: none;
 }
 
-/* ---------- 25) PRESSED STATE ---------- */
-/* When a button is pressed, it gets a little smaller for a moment, so the user feels the click. */
-.btn:active,
-.page-btn:active:not(:disabled),
-.type-btn:active,
-.fav-btn:active,
-.surprise-link:active { transform: scale(0.96); }
+.did-you-know { font-family: var(--font-note); font-style: italic; font-size: 1.1rem; }
 
-/* ---------- 26) HOW IT WORKS: BIG CINEMA NUMBERS ---------- */
-/* The three steps are a real order, so each one gets a big number.
-   CSS counts the steps (like the #1 to #5 badges on Top rated). */
-.steps { counter-reset: step; gap: 0; }
-.step {
-  counter-increment: step;                    /* every step adds 1 */
-  background: none;
-  border: 0;
-  border-left: 2px dashed var(--border);      /* dashed line, like the tear line on the ticket */
-  border-radius: 0;
-  padding: 0 32px;
-  text-align: left;
+.watch-platforms { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.platform-link {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-size: 0.9rem;
 }
-.step:first-child { border-left: 0; padding-left: 0; }
-.step:hover { transform: none; border-color: var(--border); }              /* the steps are not buttons, so they do not move */
-.step::before {
-  content: counter(step);                     /* write the number */
+
+.platform-link:hover { border-color: var(--text); background: var(--surface); }
+
+.detail-body .muted { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+
+/* The "my list" button turns green when the title is saved (the text changes too) */
+.list-action.active { background: var(--green); border-color: var(--green); color: var(--ink); box-shadow: none; }
+
+
+/* ---------- 14) CONTACT: DETAILS, FORM AND MAP ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-info h2,
+.contact-form h2 { font-size: 1.9rem; margin-bottom: 12px; }
+
+.contact-info h3 { margin: 32px 0 10px; }
+
+.mail-link { color: var(--red-text); text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+.tips { padding-left: 22px; color: var(--muted); }
+.tips li { padding: 3px 0; }
+.tips li::marker { color: var(--red-text); font-weight: 600; }
+
+/* The form sits on a dark grey card */
+.contact-form {
+  padding: 28px;
+}
+
+.form-note {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.form-note i { color: var(--red-text); }
+
+.contact-form label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 0.95rem; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-row label { margin-top: 0; }
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font: inherit;
+  caret-color: var(--red-text);
+}
+
+.contact-form textarea { resize: vertical; }
+
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--text); outline: none; }
+
+.detail-buttons, .form-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* The preview: a green line and a check mark show that it worked. Hidden while empty. */
+#form-result {
+  overflow-wrap: anywhere;
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+}
+
+#form-result::before { content: "✓ "; color: var(--green); font-weight: 700; }
+#form-result:empty { display: none; }
+
+.map-section p { color: var(--muted); margin-bottom: 20px; }
+
+.map {
   display: block;
-  margin-bottom: 8px;
-  font-family: "Big Shoulders", "Poppins", Arial, sans-serif;
-  font-size: clamp(5rem, 9vw, 8rem);
-  font-weight: 800;
-  line-height: 0.9;
-  color: var(--accent);
+  width: 100%;
+  height: 380px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
-.step h3 { margin-bottom: 6px; font-size: 1.3rem; }
-.step p { font-size: 1rem; }
 
-/* Phones: the steps sit one below the other, with the dashed line between them. */
+
+/* ---------- 15) ABOUT: FACTS NEXT TO THE TEXT ---------- */
+.about-text p { max-width: 62ch; margin-bottom: 14px; }
+.about-text h2 { font-size: 2.2rem; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.facts div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: 0.9rem; }
+.facts dd { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1.1; }
+
+.small-print { display: flex; gap: 10px; color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+
+/* ---------- 16) FOOTER AND BACK-TO-TOP BUTTON ---------- */
+.footer {
+  width: calc(100% - 48px);   /* the same width as the page content above */
+  max-width: calc(var(--page-width) - 48px);
+  margin: 0 auto;
+  padding: 48px 0 32px;
+  border-top: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.footer-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.footer h2 { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+
+.footer-columns a { display: block; padding: 3px 0; text-decoration: none; }
+.footer-columns a:hover { color: var(--text); }
+.footer-columns p + p { margin-top: 6px; }
+.footer i { color: var(--red-text); margin-right: 6px; }
+
+.tmdb-credit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.tmdb-credit img { width: 80px; flex-shrink: 0; }
+.tmdb-credit a { color: var(--text); }
+
+.footer-bottom { margin-top: 16px; font-size: 0.85rem; }
+
+/* The site name, very big, like the name on a cinema building */
+.footer-wordmark {
+  margin-top: 32px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 8vw, 6.4rem);
+  line-height: 0.9;
+  white-space: nowrap;
+  color: var(--bg-raised);   /* only a little lighter than the page */
+}
+
+.top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+/* JavaScript adds the "show" class after 400px of scrolling */
+.top-btn.show { opacity: 1; visibility: visible; }
+.top-btn:hover { border-color: var(--text); }
+
+
+/* ---------- 17) MOVEMENT: SHORT CSS ANIMATIONS ---------- */
+/* @keyframes describes a movement once; "animation" plays it on an element. */
+
+/* 1. The curtain: when the home page opens, two dark curtains slide away.
+   ::before is the left half and ::after is the right half. */
+.home::before,
+.home::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  z-index: 300;
+  pointer-events: none;           /* you can click through it at once */
+  background: repeating-linear-gradient(90deg, var(--bg-raised) 0 36px, var(--bg) 36px 60px);   /* the folds */
+  animation: curtain-left 1s ease-in-out 0.2s forwards;
+}
+
+.home::before { left: 0; box-shadow: inset -4px 0 0 var(--red); }    /* a red edge in the middle */
+.home::after { right: 0; box-shadow: inset 4px 0 0 var(--red); animation-name: curtain-right; }
+
+@keyframes curtain-left { to { transform: translateX(-100%); visibility: hidden; } }
+@keyframes curtain-right { to { transform: translateX(100%); visibility: hidden; } }
+
+/* 2. The headline, the sentence and the form come up one after another */
+.hero-text > * { animation: rise 0.7s ease-out both; }
+.hero-text > :nth-child(1) { animation-delay: 0.6s; }
+.hero-text > :nth-child(2) { animation-delay: 0.75s; }
+.hero-text > :nth-child(3) { animation-delay: 0.9s; }
+
+/* The chosen title also comes up when it appears */
+.tonight-pick,
+.pick-empty { animation: rise 0.45s ease-out; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 3. A film strip under the headline: the red frames run to the left */
+.hero h1::after {
+  content: "";
+  display: block;
+  height: 8px;
+  margin-top: 18px;
+  max-width: 300px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 16px, transparent 16px 26px);
+  animation: film-run 1.2s linear infinite;
+}
+
+@keyframes film-run { to { background-position: -26px 0; } }
+
+/* 4. The posters on the wall move slowly up and down */
+.poster-wall img { animation: drift 14s ease-in-out infinite alternate; }
+.poster-wall img:nth-child(even) { animation-direction: alternate-reverse; }
+
+@keyframes drift { to { transform: translateY(-36px); } }
+
+
+/* ---------- 18) RESPONSIVE DESIGN (media queries) ---------- */
+
+/* Laptop and tablet: the links, search and icons go into the Menu */
+@media (max-width: 1200px) {
+  .navbar { flex-wrap: wrap; gap: 12px 16px; }
+
+  .menu-toggle:not([hidden]) {
+    display: block;
+    min-height: 44px;
+    padding: 0 18px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* While the menu is closed, hide everything after the Menu button */
+  .menu-toggle:not([hidden])[aria-expanded="false"] ~ * { display: none; }
+
+  .nav-links { flex-basis: 100%; flex-direction: column; gap: 0; }
+  .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nav-links a:hover, .nav-links a.active { border-bottom-color: var(--line); color: var(--red-text); }
+  .nav-search { flex: 1 1 auto; }
+}
+
+/* Tablet: one column for the header and Top rated */
+@media (max-width: 960px) {
+  .hero, .top-rated { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { max-width: 16ch; }
+  .hero-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .hero::after { background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0.92), rgba(var(--bg-rgb), 0.75) 55%, var(--bg)); }
+  .cinema-ticket { margin: 0 auto; }
+  .section-intro { position: static; }
+  .filter-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Phones and small tablets */
 @media (max-width: 768px) {
-  .step { border-left: 0; border-top: 2px dashed var(--border); padding: 24px 0; }
-  .step:first-child { border-top: 0; padding-top: 0; }
+  main { padding: 0 16px; }
+  .section { padding: 48px 0; }
+  .navbar { padding: 10px 16px; }
+  .logo { font-size: 1.15rem; gap: 8px; }
+  .menu-toggle:not([hidden]) { padding: 0 14px; }
+
+  .poster-wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .page-head::after { background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0.75), var(--bg)); }
+
+  .spotlight, .contact-layout, .footer-columns { grid-template-columns: 1fr; gap: 32px; }
+  .spotlight { padding: 64px 0; }
+  .how { padding: 56px 0; }
+  .steps { grid-template-columns: 1fr; gap: 28px; }
+
+  .filters { padding: 16px; }
+  .filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 32px 16px; }
+  .contact-form { padding: 20px; }
+
+  #detail-content { grid-template-columns: 1fr; }
+  .detail-image { position: static; width: 200px; margin: 24px 0 0 24px; border-radius: var(--radius); }
+  .detail-body { padding: 20px 24px 28px; }
+
+  .footer { width: calc(100% - 32px); }
+  /* The back-to-top button sits after the footer, so it never covers text */
+  .top-btn { position: static; display: block; margin: 0 auto 24px; opacity: 1; visibility: visible; }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .hero { padding-top: 28px; }
+  .hero-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .moods { grid-template-columns: 1fr; }
+  .moods span { min-height: 50px; }
+  .pick-filters { grid-template-columns: 1fr; }
+  .ticket-info dd { font-size: 1.05rem; }
+
+  .tonight-pick { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .tonight-pick img { width: 140px; justify-self: center; }
+  .tonight-pick h2 { font-size: 1.8rem; }
+  .pick-note { font-size: 1.1rem; }
+
+  .top-row { grid-template-columns: 36px 44px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; }
+  .top-rank, .top-row img { grid-row: span 2; }
+  .top-row img { width: 44px; }
+  .top-row h3 { font-size: 1rem; }
+  .top-row .rating { grid-column: 3; font-size: 0.9rem; }
+  .top-rank { font-size: 2.4rem; }
+
+  .type-buttons { width: 100%; }
+  .type-btn { flex: 1; padding: 0 8px; }
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .form-row { grid-template-columns: 1fr; }
+  .cast-list, .info-list { grid-template-columns: 1fr; }
+  .tmdb-credit { flex-direction: column; align-items: flex-start; }
+  .map { height: 300px; }
+}
+
+
+/* ---------- 19) LESS MOVEMENT ---------- */
+/* Visitors who turn off motion in their system settings get no movement */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .home::before, .home::after { display: none; }   /* no curtain at all */
 }

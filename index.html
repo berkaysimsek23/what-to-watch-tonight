@@ -4,28 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Explore 125 movies and TV series and find what to watch tonight.">
+  <meta name="description" content="Pick a mood and get one movie or series for tonight, from a hand-picked list of 125 titles.">
   <title>What to Watch Tonight?</title>
 
-  <!-- Favicon: the small icon on the browser tab -->
-  <link rel="icon" href="assets/icons/favicon.svg?v=ice-ticket-v5" type="image/svg+xml">
-  <!-- Google Fonts: the Poppins font -->
+  <!-- Favicon: the small ticket icon on the browser tab -->
+  <link rel="icon" href="assets/icons/favicon.svg?v=red-ticket-v8" type="image/svg+xml">
+  <!-- Google Fonts: Big Shoulders (headings), Schibsted Grotesk (text), Newsreader (watching notes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
   <!-- Font Awesome: icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <!-- External CSS: the shared design file for the whole site -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=redesign-8f">
 </head>
-<body>
+<body class="home">
 
-  <!-- ========== NAVBAR (same on every page) ========== -->
+  <!-- ========== NAVBAR (same on every page, sticky at the top) ========== -->
   <header class="navbar">
-    <a href="index.html" class="logo"><i class="fa-solid fa-film"></i> What to Watch Tonight?</a>
+    <a href="index.html" class="logo"><img src="assets/icons/favicon.svg" alt="" width="28" height="28"> What to Watch Tonight?</a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links menu-search menu-social" hidden>Menu</button>
-    <nav id="menu-links" class="nav-links">
-      <a href="index.html" class="active">Home</a>
+    <nav id="menu-links" class="nav-links" aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="index.html#top-rated">Top rated</a>
       <a href="index.html#how-it-works">How it works</a>
       <a href="pages/discover.html">Discover</a>
@@ -34,102 +34,135 @@
     </nav>
 
     <!-- Search box: sends the typed word to the Discover page -->
-    <form id="menu-search" class="nav-search" action="pages/discover.html" method="get">
-      <input type="search" name="q" placeholder="Search..." aria-label="Search">
-      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <form id="menu-search" class="nav-search" action="pages/discover.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search titles or actors" aria-label="Search titles or actors">
+      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
     </form>
 
     <div id="menu-social" class="social-icons">
-      <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
     </div>
   </header>
 
   <main>
-    <section class="hero mood-hero" id="match" aria-labelledby="question">
-      <div>
-        <!-- A small nod to the series Dexter (its famous opening line). The link searches Dexter on Discover. -->
-        <a class="hero-label" href="pages/discover.html?q=Dexter" title="A line from Dexter">Tonight's the night.</a>
-        <h1 id="question">What are you in the mood for <span class="accent">tonight?</span></h1>
-        <!-- Hero intro sentence: explains what the site does in one line -->
-        <p class="hero-intro">Pick a mood and we will choose one movie or series for your evening.</p>
+    <!-- ========== HEADER: the mood question (text + an image of three posters) ========== -->
+    <section class="hero" id="match" aria-labelledby="question">
+        <!-- Poster wall: decoration behind the header (aria-hidden: screen readers skip it) -->
+        <div class="poster-wall hero-wall" aria-hidden="true">
+          <img src="assets/images/posters/21.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/4.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/22.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/1.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/40.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/3.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/27.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/12.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/2.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/26.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/5.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/70.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/7.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/112.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/29.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/11.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/24.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/83.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/6.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/47.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/58.jpg" alt="" width="342" height="513">
+          <img src="assets/images/posters/15.jpg" alt="" width="342" height="513">
+        </div>
+      <div class="hero-text">
+        <h1 id="question">What are you in the mood for tonight?</h1>
+        <p class="hero-intro">Pick a mood. We choose one movie or series from our list of 125, with a short note on what to watch for.</p>
+
+        <!-- FORM + JAVASCRIPT FUNCTION: the choices go to findMatch() in script.js -->
         <form id="match-form">
           <fieldset class="moods">
-            <legend>Pick your mood</legend>
-            <label><input type="radio" name="mood" value="Comedy" required><span>Make me laugh</span></label>
-            <label><input type="radio" name="mood" value="Mystery" required><span>Keep me guessing</span></label>
-            <label><input type="radio" name="mood" value="Adventure" required><span>Take me on an adventure</span></label>
-            <label><input type="radio" name="mood" value="Thriller" required><span>Keep me on edge</span></label>
+            <legend>1. Your mood</legend>
+            <label><input type="radio" name="mood" value="Comedy" required><span><i class="fa-regular fa-face-laugh-beam" aria-hidden="true"></i> Make me laugh</span></label>
+            <label><input type="radio" name="mood" value="Mystery" required><span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Keep me guessing</span></label>
+            <label><input type="radio" name="mood" value="Adventure" required><span><i class="fa-regular fa-compass" aria-hidden="true"></i> Take me on an adventure</span></label>
+            <label><input type="radio" name="mood" value="Thriller" required><span><i class="fa-solid fa-bolt" aria-hidden="true"></i> Keep me on edge</span></label>
           </fieldset>
           <div class="pick-filters">
-            <label>Watch type <select id="match-type"><option value="all">Movie or series</option><option value="movie">Movie</option><option value="series">Series</option></select></label>
-            <label>Minimum IMDb <select id="match-rating"><option value="0">Any rating</option><option value="7.0">7.0+</option><option value="7.5">7.5+</option><option value="8.0">8.0+</option><option value="8.5">8.5+</option><option value="9.0">9.0+</option></select></label>
+            <label>2. Movie or series <select id="match-type"><option value="all">Movie or series</option><option value="movie">Movie</option><option value="series">Series</option></select></label>
+            <label>3. Minimum IMDb <select id="match-rating"><option value="0">Any rating</option><option value="7.0">7.0+</option><option value="7.5">7.5+</option><option value="8.0">8.0+</option><option value="8.5">8.5+</option><option value="9.0">9.0+</option></select></label>
           </div>
-          <div class="pick-actions"><button class="btn" type="submit">Find my match</button><a class="btn btn-outline" href="pages/discover.html">Explore all titles</a></div>
+          <div class="pick-actions">
+            <button class="btn" type="submit">Find my match</button>
+            <button class="btn-text" type="button" onclick="surpriseMe()"><i class="fa-solid fa-dice" aria-hidden="true"></i> Surprise me</button>
+          </div>
         </form>
-        <button class="surprise-link" type="button" onclick="surpriseMe()"><i class="fa-solid fa-dice" aria-hidden="true"></i> Surprise me</button>
       </div>
+
+      <!-- The ticket is replaced by the chosen title when the form is used (script.js → findMatch) -->
       <div id="match-results" tabindex="-1" aria-live="polite">
-        <!-- A ticket made from catalogue posters is replaced by the selected match. -->
         <figure class="cinema-ticket">
-          <div class="ticket-heading"><span>YOUR EVENING STARTS HERE</span><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
-          <div class="ticket-posters">
-            <img src="assets/images/posters/24.jpg" alt="Friends poster" width="342" height="513">
-            <img src="assets/images/posters/5.jpg" alt="Interstellar poster" width="342" height="513">
-            <img src="assets/images/posters/15.jpg" alt="Spirited Away poster" width="342" height="513">
+          <div class="ticket-main">
+            <div class="ticket-posters">
+              <img src="assets/images/posters/24.jpg" alt="Friends poster" width="342" height="513">
+              <img src="assets/images/posters/5.jpg" alt="Interstellar poster" width="342" height="513">
+              <img src="assets/images/posters/15.jpg" alt="Spirited Away poster" width="342" height="513">
+            </div>
+            <figcaption><strong>One mood. One title.</strong> Your pick appears here.</figcaption>
+            <dl class="ticket-info">
+              <div><dt>Screen</dt><dd>Your sofa</dd></div>
+              <div><dt>Time</dt><dd>Tonight</dd></div>
+              <div><dt>Seat</dt><dd>The good one</dd></div>
+            </dl>
           </div>
-          <figcaption><strong>One mood. One great story.</strong><span>125 titles. Your next movie night.</span></figcaption>
-          <div class="ticket-stub"><span>ADMIT ONE MOOD</span><span>MOVIES &amp; SERIES</span></div>
+          <div class="ticket-stub">
+            <span>Admit one</span>
+            <!-- A small nod to the series Dexter (its famous opening line). The link searches Dexter on Discover. -->
+            <a href="pages/discover.html?q=Dexter" title="A line from Dexter">Tonight's the night.</a>
+          </div>
         </figure>
       </div>
     </section>
-    <!-- ========== CONTENT SECTION 1: top rated titles ========== -->
-    <section class="section" id="top-rated">
-      <h2>Top rated</h2>
-      <!-- JavaScript adds the cards inside this box (script.js → showTopRated) -->
-      <div class="card-grid" id="top-rated-grid"></div>
+
+    <!-- ========== CONTENT SECTION 1: the five highest ratings ========== -->
+    <section class="section top-rated" id="top-rated" aria-labelledby="top-title">
+      <div class="section-intro">
+        <h2 id="top-title">Top rated</h2>
+        <p>The five highest IMDb user ratings in the list. Click a title for details.</p>
+        <a class="link-arrow" href="pages/discover.html">See all 125 titles</a>
+      </div>
+      <!-- JavaScript adds the five rows here (script.js → showTopRated) -->
+      <ol class="top-list" id="top-rated-grid"></ol>
     </section>
 
     <!-- ========== GENRE SPOTLIGHT: one featured genre ========== -->
-    <section class="section spotlight" id="genre-spotlight" aria-labelledby="spotlight-title">
-      <div class="spotlight-text">
-        <h2 id="spotlight-title">Mystery Night</h2>
-        <p>Explore mysterious stories filled with secrets and unexpected twists.</p>
-        <!-- This link opens the Discover page with the Mystery genre already selected. -->
-        <a class="btn" href="pages/discover.html?genre=Mystery">Explore Mystery Titles</a>
-      </div>
+    <section class="section spotlight band" id="genre-spotlight" aria-labelledby="spotlight-title">
       <div class="spotlight-posters">
         <img src="assets/images/posters/59.jpg" alt="Poster of The Prestige" loading="lazy" width="342" height="513">
         <img src="assets/images/posters/60.jpg" alt="Poster of Shutter Island" loading="lazy" width="342" height="513">
         <img src="assets/images/posters/27.jpg" alt="Poster of Sherlock" loading="lazy" width="342" height="513">
       </div>
+      <div class="spotlight-text">
+        <h2 id="spotlight-title">Mystery Night</h2>
+        <p>Secrets, false leads and endings you did not see coming. Start with a magician, an island or a detective.</p>
+        <!-- This link opens the Discover page with the Mystery genre already selected. -->
+        <a class="btn btn-outline" href="pages/discover.html?genre=Mystery">Browse mystery titles</a>
+      </div>
     </section>
 
     <!-- ========== CONTENT SECTION 2: how the site works ========== -->
-    <section class="section" id="how-it-works">
-      <h2>How it works</h2>
-      <!-- The big step numbers (1, 2, 3) are written by CSS with a counter, see style.css section 26 -->
-      <div class="steps">
-        <article class="step">
-          <h3>Pick a mood</h3>
-          <p>Choose a mood for your movie or series.</p>
-        </article>
-        <article class="step">
-          <h3>Get your match</h3>
-          <p>Pick the same mood again to see the next matching title.</p>
-        </article>
-        <article class="step">
-          <h3>Save it for tonight</h3>
-          <p>Open the details and add the title to My list. Find it again on Discover.</p>
-        </article>
-      </div>
+    <section class="section how band" id="how-it-works" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><h3>Pick a mood</h3><p>Add movie or series and a minimum rating if you like.</p></li>
+        <li><h3>Get one title</h3><p>Not for you? Press the button again for the next one.</p></li>
+        <li><h3>Save it</h3><p>Open the details and add it to My list. It waits for you on Discover.</p></li>
+      </ol>
     </section>
   </main>
 
-  <!-- ========== DETAILS WINDOW: opens when a card is clicked (script.js → showDetails) ========== -->
-  <dialog class="detail-dialog" id="detail-dialog">
-    <button class="dialog-close" id="dialog-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <!-- ========== DETAILS WINDOW: opens when a title is clicked (script.js → showDetails) ========== -->
+  <dialog class="detail-dialog" id="detail-dialog" aria-label="Title details">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     <!-- JavaScript writes the content here -->
     <div id="detail-content"></div>
   </dialog>
@@ -138,34 +171,36 @@
   <footer class="footer">
     <div class="footer-columns">
       <div>
-        <h4><i class="fa-solid fa-film"></i> What to Watch Tonight?</h4>
-        <p>A movie and TV series guide.</p>
+        <p class="footer-title"><img src="assets/icons/favicon.svg" alt="" width="24" height="24"> What to Watch Tonight?</p>
+        <p>A short, hand-picked list of movies and series for your evening.</p>
       </div>
       <div>
-        <h4>Quick links</h4>
+        <h2>Pages</h2>
         <a href="index.html">Home</a>
         <a href="pages/discover.html">Discover</a>
         <a href="pages/about.html">About</a>
         <a href="pages/contact.html">Contact</a>
       </div>
       <div>
-        <h4>Contact</h4>
-        <p><i class="fa-solid fa-location-dot"></i> Haliç University, Istanbul</p>
-        <p><i class="fa-solid fa-graduation-cap"></i> MIS2001 Web Design student project</p>
+        <h2>Contact</h2>
+        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Haliç University, Istanbul</p>
+        <p><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MIS2001 Web Design student project</p>
       </div>
     </div>
     <!-- TMDB credit: the posters come from TMDB, and this text is required by their terms of use -->
     <div class="tmdb-credit">
-      <img src="assets/images/tmdb-logo.svg" alt="TMDB logo">
-      <span>Posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+      <img src="assets/images/tmdb-logo.svg" alt="TMDB logo" width="80" height="12">
+      <p>Posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Ratings are IMDb user ratings.</p>
     </div>
-    <p class="footer-bottom">&copy; 2026 What to Watch Tonight? &middot; Student project</p>
+    <p class="footer-bottom">&copy; 2026 What to Watch Tonight? Student project.</p>
+    <!-- The site name, very big, like the name on a cinema building -->
+    <p class="footer-wordmark" aria-hidden="true">What to Watch Tonight?</p>
   </footer>
 
   <!-- Back-to-top button: appears when the page is scrolled down (script.js) -->
-  <button class="top-btn" id="top-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <button class="top-btn" id="top-btn" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
-  <script src="assets/js/data.js?v=catalogue-125l"></script>
-  <script src="assets/js/script.js?v=catalogue-125l"></script>
+  <script src="assets/js/data.js?v=redesign-8f"></script>
+  <script src="assets/js/script.js?v=redesign-8f"></script>
 </body>
 </html>

@@ -7,123 +7,151 @@
   <meta name="description" content="Browse and filter 125 movies and TV series.">
   <title>Discover | What to Watch Tonight?</title>
 
-  <link rel="icon" href="../assets/icons/favicon.svg?v=ice-ticket-v5" type="image/svg+xml">
+  <!-- Favicon: the small ticket icon on the browser tab -->
+  <link rel="icon" href="../assets/icons/favicon.svg?v=red-ticket-v8" type="image/svg+xml">
+  <!-- Google Fonts: Big Shoulders (headings), Schibsted Grotesk (text), Newsreader (watching notes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome: icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <!-- External CSS: the shared design file for the whole site -->
+  <link rel="stylesheet" href="../assets/css/style.css?v=redesign-8f">
 </head>
 <body data-root="../">
 
-  <!-- ========== NAVBAR ========== -->
+  <!-- ========== NAVBAR (same on every page, sticky at the top) ========== -->
   <header class="navbar">
-    <a href="../index.html" class="logo"><i class="fa-solid fa-film"></i> What to Watch Tonight?</a>
+    <a href="../index.html" class="logo"><img src="../assets/icons/favicon.svg" alt="" width="28" height="28"> What to Watch Tonight?</a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links menu-search menu-social" hidden>Menu</button>
-    <nav id="menu-links" class="nav-links">
+    <nav id="menu-links" class="nav-links" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../index.html#top-rated">Top rated</a>
       <a href="../index.html#how-it-works">How it works</a>
-      <a href="discover.html" class="active">Discover</a>
+      <a href="discover.html" class="active" aria-current="page">Discover</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
 
-    <form id="menu-search" class="nav-search" action="discover.html" method="get">
-      <input type="search" name="q" placeholder="Search..." aria-label="Search">
-      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <!-- Search box: sends the typed word to the Discover page -->
+    <form id="menu-search" class="nav-search" action="discover.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search titles or actors" aria-label="Search titles or actors">
+      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
     </form>
 
     <div id="menu-social" class="social-icons">
-      <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
     </div>
   </header>
 
   <main>
-    <section class="section" id="discover">
-      <h1>Discover</h1>
-      <p class="muted">Filter the list to find something you like.</p>
-
-      <!-- Filters: search box, type buttons and genre selection -->
-      <div class="filters">
-        <input type="search" id="search-input" placeholder="Search by name or actor...">
-
-        <div class="type-buttons">
-          <button class="type-btn selected" data-type="all">All</button>
-          <button class="type-btn" data-type="movie">Movies</button>
-          <button class="type-btn" data-type="series">Series</button>
-          <!-- Shows the titles marked with a heart -->
-          <button class="type-btn" data-type="favorites"><i class="fa-solid fa-heart"></i> My list</button>
+    <section class="section discover" id="discover" aria-labelledby="discover-title">
+      <div class="page-head">
+        <!-- Poster wall: decoration behind the header (aria-hidden: screen readers skip it) -->
+        <div class="poster-wall" aria-hidden="true">
+          <img src="../assets/images/posters/3.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/22.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/4.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/40.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/26.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/1.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/12.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/27.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/5.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/83.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/70.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/11.jpg" alt="" width="342" height="513">
         </div>
-
-        <select id="genre-select">
-          <option value="all">All genres</option>
-          <option value="Action">Action</option>
-          <option value="Adventure">Adventure</option>
-          <option value="Animation">Animation</option>
-          <option value="Comedy">Comedy</option>
-          <option value="Crime">Crime</option>
-          <option value="Documentary">Documentary</option>
-          <option value="Drama">Drama</option>
-          <option value="Fantasy">Fantasy</option>
-          <option value="Horror">Horror</option>
-          <option value="Mystery">Mystery</option>
-          <option value="Romance">Romance</option>
-          <option value="Sci-Fi">Sci-Fi</option>
-          <option value="Thriller">Thriller</option>
-        </select>
-
-        <!-- Sorting options (script.js → updateList) -->
-        <select id="sort-select" aria-label="Sort by">
-          <option value="default">Sort by</option>
-          <option value="rating">Highest rating</option>
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="name">Name (A-Z)</option>
-        </select>
-
-        <!-- Duration filter: only movies have a runtime (script.js → updateList) -->
-        <label for="duration-select" class="sr-only">Duration</label>
-        <select id="duration-select">
-          <option value="any">Any duration</option>
-          <option value="short">Under 90 minutes</option>
-          <option value="medium">90–120 minutes</option>
-          <option value="long">Over 120 minutes</option>
-        </select>
-
-        <!-- Platform filter: only titles that can be watched on the chosen platform (script.js → updateList) -->
-        <label for="platform-select" class="sr-only">Platform</label>
-        <select id="platform-select">
-          <option value="any">Any platform</option>
-          <option value="Netflix">Netflix</option>
-          <option value="Amazon Prime Video">Prime Video</option>
-          <option value="Disney+">Disney+</option>
-          <option value="HBO Max">HBO Max</option>
-          <option value="Apple TV+">Apple TV+</option>
-          <option value="TV+">TV+</option>
-          <option value="TOD">TOD</option>
-        </select>
-
-        <!-- Minimum IMDb rating (script.js → updateList) -->
-        <label for="rating-select" class="sr-only">Minimum IMDb rating</label>
-        <select id="rating-select">
-          <option value="0">Any rating</option>
-          <option value="7.0">IMDb 7.0+</option>
-          <option value="7.5">IMDb 7.5+</option>
-          <option value="8.0">IMDb 8.0+</option>
-          <option value="8.5">IMDb 8.5+</option>
-          <option value="9.0">IMDb 9.0+</option>
-        </select>
-
-        <!-- Opens a random title (script.js → surpriseMe) -->
-        <button id="discover-pick" class="btn btn-outline" type="button"><i class="fa-solid fa-dice"></i> <span>Surprise me</span></button>
+        <h1 id="discover-title">Discover</h1>
+        <p class="lede">All 125 movies and series in one place. Search, filter and click a poster for details.</p>
       </div>
 
-      <p class="muted" id="result-count"></p>
-      <!-- Shown only while a duration is selected, because series have no single runtime. -->
-      <p class="muted" id="duration-note" hidden>The duration filter works for movies only, so series are hidden.</p>
+      <!-- Filters: search box, type buttons and select boxes (script.js → updateList) -->
+      <div class="filters">
+        <div class="filter-top">
+          <label class="search-field" for="search-input"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search</span>
+            <input type="search" id="search-input" placeholder="Search by name or actor">
+          </label>
+          <div class="type-buttons" role="group" aria-label="Show">
+            <button class="type-btn selected" type="button" data-type="all" aria-pressed="true">All</button>
+            <button class="type-btn" type="button" data-type="movie" aria-pressed="false">Movies</button>
+            <button class="type-btn" type="button" data-type="series" aria-pressed="false">Series</button>
+            <!-- Shows the titles marked with a heart -->
+            <button class="type-btn" type="button" data-type="favorites" aria-pressed="false"><i class="fa-solid fa-heart" aria-hidden="true"></i> My list</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <label class="field">Genre
+            <select id="genre-select">
+              <option value="all">All genres</option>
+              <option value="Action">Action</option>
+              <option value="Adventure">Adventure</option>
+              <option value="Animation">Animation</option>
+              <option value="Comedy">Comedy</option>
+              <option value="Crime">Crime</option>
+              <option value="Documentary">Documentary</option>
+              <option value="Drama">Drama</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="Horror">Horror</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Romance">Romance</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+              <option value="Thriller">Thriller</option>
+            </select>
+          </label>
+          <!-- Duration filter: only movies have a runtime -->
+          <label class="field">Runtime
+            <select id="duration-select">
+              <option value="any">Any runtime</option>
+              <option value="short">Under 90 minutes</option>
+              <option value="medium">90–120 minutes</option>
+              <option value="long">Over 120 minutes</option>
+            </select>
+          </label>
+          <label class="field">Platform
+            <select id="platform-select">
+              <option value="any">Any platform</option>
+              <option value="Netflix">Netflix</option>
+              <option value="Amazon Prime Video">Prime Video</option>
+              <option value="Disney+">Disney+</option>
+              <option value="HBO Max">HBO Max</option>
+              <option value="Apple TV+">Apple TV+</option>
+              <option value="TV+">TV+</option>
+              <option value="TOD">TOD</option>
+            </select>
+          </label>
+          <label class="field">Minimum IMDb
+            <select id="rating-select">
+              <option value="0">Any rating</option>
+              <option value="7.0">7.0+</option>
+              <option value="7.5">7.5+</option>
+              <option value="8.0">8.0+</option>
+              <option value="8.5">8.5+</option>
+              <option value="9.0">9.0+</option>
+            </select>
+          </label>
+          <label class="field">Sort by
+            <select id="sort-select">
+              <option value="default">List order</option>
+              <option value="rating">Highest rating</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name (A-Z)</option>
+            </select>
+          </label>
+          <!-- Opens a random title (script.js → surpriseMe) -->
+          <button id="discover-pick" class="btn btn-outline" type="button"><i class="fa-solid fa-dice" aria-hidden="true"></i> <span>Surprise me</span></button>
+        </div>
+      </div>
+
+      <div class="result-line">
+        <p id="result-count" aria-live="polite"></p>
+        <!-- Shown only while a runtime is selected, because series have no single runtime. -->
+        <p id="duration-note" hidden>The runtime filter works for movies only, so series are hidden.</p>
+      </div>
 
       <!-- JavaScript adds the cards inside this box (script.js → updateList) -->
       <div class="card-grid" id="discover-grid"></div>
@@ -133,45 +161,47 @@
     </section>
   </main>
 
-  <!-- ========== DETAILS WINDOW: opens when a card is clicked (script.js → showDetails) ========== -->
-  <dialog class="detail-dialog" id="detail-dialog">
-    <button class="dialog-close" id="dialog-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <!-- ========== DETAILS WINDOW: opens when a title is clicked (script.js → showDetails) ========== -->
+  <dialog class="detail-dialog" id="detail-dialog" aria-label="Title details">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     <!-- JavaScript writes the content here -->
     <div id="detail-content"></div>
   </dialog>
 
-  <!-- ========== FOOTER ========== -->
+  <!-- ========== FOOTER (same on every page) ========== -->
   <footer class="footer">
     <div class="footer-columns">
       <div>
-        <h4><i class="fa-solid fa-film"></i> What to Watch Tonight?</h4>
-        <p>A movie and TV series guide.</p>
+        <p class="footer-title"><img src="../assets/icons/favicon.svg" alt="" width="24" height="24"> What to Watch Tonight?</p>
+        <p>A short, hand-picked list of movies and series for your evening.</p>
       </div>
       <div>
-        <h4>Quick links</h4>
+        <h2>Pages</h2>
         <a href="../index.html">Home</a>
         <a href="discover.html">Discover</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </div>
       <div>
-        <h4>Contact</h4>
-        <p><i class="fa-solid fa-location-dot"></i> Haliç University, Istanbul</p>
-        <p><i class="fa-solid fa-graduation-cap"></i> MIS2001 Web Design student project</p>
+        <h2>Contact</h2>
+        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Haliç University, Istanbul</p>
+        <p><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MIS2001 Web Design student project</p>
       </div>
     </div>
     <!-- TMDB credit: the posters come from TMDB, and this text is required by their terms of use -->
     <div class="tmdb-credit">
-      <img src="../assets/images/tmdb-logo.svg" alt="TMDB logo">
-      <span>Posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+      <img src="../assets/images/tmdb-logo.svg" alt="TMDB logo" width="80" height="12">
+      <p>Posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Ratings are IMDb user ratings.</p>
     </div>
-    <p class="footer-bottom">&copy; 2026 What to Watch Tonight? &middot; Student project</p>
+    <p class="footer-bottom">&copy; 2026 What to Watch Tonight? Student project.</p>
+    <!-- The site name, very big, like the name on a cinema building -->
+    <p class="footer-wordmark" aria-hidden="true">What to Watch Tonight?</p>
   </footer>
 
   <!-- Back-to-top button: appears when the page is scrolled down (script.js) -->
-  <button class="top-btn" id="top-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <button class="top-btn" id="top-btn" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
-  <script src="../assets/js/data.js"></script>
-  <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/data.js?v=redesign-8f"></script>
+  <script src="../assets/js/script.js?v=redesign-8f"></script>
 </body>
 </html>

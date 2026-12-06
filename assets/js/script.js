@@ -1,27 +1,44 @@
-// Find images from the home page or the pages folder.
-const rootPath = document.body.dataset.root || "";
-
-// Open and close the menu on phones.
-const menuToggle = document.querySelector(".menu-toggle");
-menuToggle.hidden = false;
-menuToggle.addEventListener("click", () => {
-  const open = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!open));
-  menuToggle.textContent = open ? "Menu" : "Close menu";
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && menuToggle.offsetWidth && menuToggle.getAttribute("aria-expanded") === "true") {
-    menuToggle.click();
-    menuToggle.focus();
-  }
-});
-
 // ===================================================================
 // SCRIPT.JS — All the JavaScript code of the site
 // The data comes from the "titles" list in data.js.
 // Each section first checks "is this element on this page?",
 // because the same file is loaded on every page.
 // ===================================================================
+
+// Pages in the "pages" folder write data-root="../" on <body>, so the poster paths work there too.
+const rootPath = document.body.dataset.root || "";
+
+
+// ---------- MENU: open and close the menu on small screens ----------
+const menuToggle = document.querySelector(".menu-toggle");
+menuToggle.hidden = false;   // without JavaScript the button stays hidden and the links stay visible
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  if (isOpen) {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "Menu";
+  } else {
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.textContent = "Close";
+  }
+});
+
+// Close the menu after a link is chosen.
+document.getElementById("menu-links").addEventListener("click", event => {
+  if (event.target.closest("a") && menuToggle.getAttribute("aria-expanded") === "true") {
+    menuToggle.click();
+  }
+});
+
+// The Escape key closes the open menu.
+document.addEventListener("keydown", event => {
+  const menuIsOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  if (event.key === "Escape" && menuIsOpen) {
+    menuToggle.click();
+    menuToggle.focus();
+  }
+});
 
 
 // ---------- SAFE STORAGE: read and save lists without crashing ----------
@@ -48,14 +65,35 @@ function saveList(name, list) {
 }
 
 
+// ---------- SHARED HELPERS ----------
+// "Movie" for a movie, "1 season" or "5 seasons" for a series
+function typeText(item) {
+  if (item.type === "movie") {
+    return "Movie";
+  }
+  if (item.seasons === 1) {
+    return "1 season";
+  }
+  return item.seasons + " seasons";
+}
+
+// The path of a poster: each poster is named with the id of the title (posters/21.jpg)
+function posterPath(item) {
+  return rootPath + "assets/images/posters/" + item.id + ".jpg";
+}
+
+
 // ---------- 0) FAVORITES: "My list" ----------
 // localStorage: the small memory of the browser. The data stays even after the page is closed.
 // Every user has a separate browser, so everyone's list is private.
 // localStorage can only store text. So we turn the list into text with JSON.stringify
 // when we save it, and back into a list with JSON.parse when we read it.
 // readSavedList() gives an empty list if there is no saved data yet or the data is broken.
-// We keep only the ids that still exist in data.js.
-let favorites = readSavedList("favorites").filter(id => titles.some(item => item.id === id));
+let favorites = readSavedList("favorites");
+
+// Keep only the ids that still exist in data.js (a title may be removed one day).
+const allIds = titles.map(item => item.id);
+favorites = favorites.filter(id => allIds.includes(id));
 
 // Runs when the heart button is clicked: adds the title to the list or removes it
 function toggleFavorite(event, id) {
@@ -76,7 +114,10 @@ function toggleFavorite(event, id) {
   document.querySelectorAll('[data-id="' + id + '"]').forEach(button => {
     button.classList.toggle("active", isFavorite);
     button.setAttribute("aria-pressed", String(isFavorite));
-    if (button.classList.contains("list-action")) button.textContent = isFavorite ? "Remove from my list" : "Add to my list";
+    // The big button in the detail window also changes its text
+    if (button.classList.contains("list-action")) {
+      button.textContent = listButtonText(isFavorite);
+    }
   });
 
   // 4) If "My list" is open on the Discover page, refresh the list
@@ -86,39 +127,36 @@ function toggleFavorite(event, id) {
 }
 
 
+// The text of the big "my list" button in the detail window
+function listButtonText(isFavorite) {
+  if (isFavorite) {
+    return "Remove from my list";
+  }
+  return "Add to my list";
+}
+
+
 // ---------- 1) SHARED FUNCTION: creates a card for a movie/series ----------
 // Input: one item from the list. Output: the HTML card of that item (as text).
 function createCard(item) {
-  // Path of the poster file: each poster is named with the id of the title (e.g. posters/21.jpg)
-  const posterPath = rootPath + "assets/images/posters/" + item.id + ".jpg";
-
-  // Is this title in the favorites? If so, the heart gets the "active" class and looks red.
+  // Is this title in the favorites? If so, the heart gets the "active" class and turns green.
+  const isFavorite = favorites.includes(item.id);
   let heartClass = "fav-btn";
-  if (favorites.includes(item.id)) {
+  if (isFavorite) {
     heartClass = "fav-btn active";
-  }
-
-  // Movie or series? If it is a series, also write the number of seasons.
-  let typeText = "Movie";
-  if (item.type === "series") {
-    typeText = "Series · " + item.seasons + (item.seasons === 1 ? " season" : " seasons");
   }
 
   return `
     <article class="card" onclick="showDetails(${item.id})">
-      <div class="poster-frame"><img class="poster" src="${posterPath}" alt="${item.title} poster">
-      <button class="${heartClass}" data-id="${item.id}" onclick="toggleFavorite(event, ${item.id})" aria-label="Favorite ${item.title}" aria-pressed="${favorites.includes(item.id)}">
-        <i class="fa-solid fa-heart"></i>
-      </button>
-      </div><div class="card-body">
-        <h3><button class="card-title" type="button">${item.title}</button></h3>
-        <p class="card-meta">${item.year} · ${item.genre}</p>
-        
-        <div class="card-footer">
-          <span class="tag">${typeText}</span>
-          <span class="rating"><i class="fa-solid fa-star"></i> IMDb ${item.rating}</span>
-        </div>
+      <div class="poster-frame">
+        <img class="poster" src="${posterPath(item)}" alt="${item.title} poster" loading="lazy" width="342" height="513">
+        <button class="${heartClass}" type="button" data-id="${item.id}" onclick="toggleFavorite(event, ${item.id})" aria-label="Favorite: ${item.title}" aria-pressed="${isFavorite}">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        </button>
       </div>
+      <h3><button class="card-title" type="button">${item.title}</button></h3>
+      <p class="card-meta"><span>${item.year}</span><span>${item.genre}</span></p>
+      <p class="card-foot"><span>${typeText(item)}</span><span class="rating">IMDb ${item.rating.toFixed(1)}</span></p>
     </article>`;
 }
 
@@ -152,27 +190,18 @@ function showDetails(id) {
   const trailerLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(item.title + " trailer");
 
   // The trailer button opens a YouTube search in a new tab.
-  const trailerButton = '<a class="btn btn-outline" href="' + trailerLink + '" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Watch trailer</a>';
+  const trailerButton = '<a class="btn btn-outline" href="' + trailerLink + '" target="_blank" rel="noopener"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch trailer on YouTube</a>';
 
-  // 3) Movie or series?
-  let typeText = "Movie";
-  if (item.type === "series") {
-    typeText = "Series · " + item.seasons + (item.seasons === 1 ? " season" : " seasons");
-  }
-
-  // 4) Turn the cast into list items
+  // 3) Turn the cast into list items
   const castList = item.cast.map(name => "<li>" + name + "</li>").join("");
 
-  // "Before you watch": show only the facts we really have (runtime, age rating, content notes).
+  // "Before you watch": show only the facts we really have (runtime and age rating).
   const infoItems = [];
   if (item.runtime) {
     infoItems.push("<li><strong>Runtime:</strong> " + item.runtime + " min</li>");
   }
   if (item.ageRating) {
     infoItems.push("<li><strong>Age rating:</strong> " + item.ageRating + " (US)</li>");
-  }
-  if (item.contentNotes) {
-    infoItems.push("<li><strong>Content notes:</strong> " + item.contentNotes + "</li>");
   }
   let beforeYouWatch = "";
   if (infoItems.length > 0) {
@@ -185,12 +214,19 @@ function showDetails(id) {
     didYouKnow = '<h3>Did you know?</h3><p class="did-you-know">' + item.fact + "</p>";
   }
 
+  // 4) Is it in my list? The button text and colour depend on it.
+  const isFavorite = favorites.includes(item.id);
+  let listButtonClass = "btn list-action";
+  if (isFavorite) {
+    listButtonClass = "btn list-action active";
+  }
+
   // 5) Fill the inside of the window
   document.getElementById("detail-content").innerHTML = `
-    <img class="detail-image" src="${rootPath}assets/images/posters/${item.id}.jpg" alt="${item.title} poster">
+    <img class="detail-image" src="${posterPath(item)}" alt="${item.title} poster" width="342" height="513">
     <div class="detail-body">
       <h2>${item.title}</h2>
-      <p class="card-meta">${item.year} · ${item.genre} · ${typeText} · <span class="rating"><i class="fa-solid fa-star"></i> <a href="https://www.imdb.com/title/${item.imdbId}/" target="_blank" rel="noopener">IMDb ${item.rating.toFixed(1)}</a></span></p>
+      <p class="card-meta"><span>${item.year}</span><span>${item.genre}</span><span>${typeText(item)}</span><a class="rating" href="https://www.imdb.com/title/${item.imdbId}/" target="_blank" rel="noopener">IMDb ${item.rating.toFixed(1)}</a></p>
 
       <h3>Summary</h3>
       <p>${item.summary}</p>
@@ -206,7 +242,7 @@ function showDetails(id) {
       <p class="watch-platforms">${watchText}</p>
       <p class="muted">Click a platform to open its website. Info is for Turkey (November 2026) and can change.</p>
       <div class="detail-buttons">
-        <button type="button" class="btn list-action" data-id="${item.id}" aria-pressed="${favorites.includes(item.id)}" onclick="toggleFavorite(event, ${item.id})">${favorites.includes(item.id) ? "Remove from my list" : "Add to my list"}</button>
+        <button type="button" class="${listButtonClass}" data-id="${item.id}" aria-pressed="${isFavorite}" onclick="toggleFavorite(event, ${item.id})">${listButtonText(isFavorite)}</button>
         ${trailerButton}
       </div>
     </div>`;
@@ -234,7 +270,7 @@ if (dialogClose) {
 
 
 
-// ---------- 2) HOME: show the 5 highest rated titles ----------
+// ---------- 2) HOME: the 5 highest rated titles, as a numbered list ----------
 const topRatedGrid = document.getElementById("top-rated-grid");
 
 function showTopRated() {
@@ -242,8 +278,18 @@ function showTopRated() {
   const sorted = [...titles].sort((a, b) => b.rating - a.rating);
   const topFive = sorted.slice(0, 5);
 
-  // Turn each item into a card and write the cards to the page
-  topRatedGrid.innerHTML = topFive.map(createCard).join("");
+  // One row for each title: rank number, small poster, name, year and rating.
+  // map() also gives the position (index), so the first row gets number 1.
+  topRatedGrid.innerHTML = topFive.map((item, index) => `
+    <li class="top-row" onclick="showDetails(${item.id})">
+      <span class="top-rank">${index + 1}</span>
+      <img src="${posterPath(item)}" alt="" width="342" height="513">
+      <div>
+        <h3><button class="card-title" type="button">${item.title}</button></h3>
+        <p class="card-meta"><span>${item.year}</span><span>${item.genre}</span><span>${typeText(item)}</span></p>
+      </div>
+      <span class="rating">IMDb ${item.rating.toFixed(1)}</span>
+    </li>`).join("");
 }
 
 if (topRatedGrid) {
@@ -251,7 +297,10 @@ if (topRatedGrid) {
 }
 
 
+// ---------- 2b) HOME: the mood form ----------
 const matchForm = document.getElementById("match-form");
+
+// Which genres fit each mood
 const moodGenres = {
   Comedy: ["Comedy"],
   Mystery: ["Mystery"],
@@ -259,56 +308,99 @@ const moodGenres = {
   Thriller: ["Thriller", "Horror"]
 };
 
-let previousFilters = "";
-let nextMatch = 0;
+let previousFilters = "";   // the choices of the last search, as one text
+let nextMatch = 0;          // which title of the list we show next (0 = the first)
 
-// When the filters change, start again. With the same choice, show the next title.
+// Input: the mood, movie/series and minimum rating from the form.
+// Process: keep the titles that fit, sort them by rating.
+// Output: one title card. The same choice again shows the next title.
 function findMatch() {
+  // 1) Read the choices of the form
   const choice = matchForm.querySelector("input[name=mood]:checked");
-  if (!choice) return;
+  if (!choice) {
+    return;   // no mood chosen yet
+  }
+  const mood = choice.value;
   const type = document.getElementById("match-type").value;
   const minimum = Number(document.getElementById("match-rating").value);
   const result = document.getElementById("match-results");
-  const moodMatches = titles.filter(item =>
-    moodGenres[choice.value].includes(item.genre) &&
-    (type === "all" || item.type === type)
-  );
+
+  // 2) Titles of this mood (and of the chosen type), then only the ones with a high enough rating
+  const moodMatches = titles.filter(item => {
+    const genreFits = moodGenres[mood].includes(item.genre);
+    const typeFits = type === "all" || item.type === type;
+    return genreFits && typeFits;
+  });
   const matches = moodMatches.filter(item => item.rating >= minimum);
-  matchForm.querySelector('button[type="submit"]').textContent = matches.length > 1 ? "Show another match" : "Find my match";
-  matches.sort((a, b) => b.rating - a.rating);
-  const filters = [choice.value, type, minimum].join("|");
+  matches.sort((a, b) => b.rating - a.rating);   // highest rating first
+
+  // 3) With more than one title, the main button offers the next one
+  const submitButton = matchForm.querySelector('button[type="submit"]');
+  if (matches.length > 1) {
+    submitButton.textContent = "Show another match";
+  } else {
+    submitButton.textContent = "Find my match";
+  }
+
+  // 4) New choices: start again from the first title
+  const filters = mood + "|" + type + "|" + minimum;
   if (filters !== previousFilters) {
     nextMatch = 0;
     previousFilters = filters;
   }
-  const pick = matches[nextMatch];
-  if (!pick) {
-    result.textContent = "No match this time. Try another mood or watch type.";
-    if (minimum > 0 && moodMatches.length > 0) {
-      result.innerHTML = `<p>No title fits these choices at IMDb ${minimum.toFixed(1)} or higher.</p>
-        <button class="btn btn-outline" type="button">Try any rating</button>`;
-      result.querySelector("button").addEventListener("click", () => {
-        document.getElementById("match-rating").value = "0";
-        findMatch();
-        result.focus();
-      });
-    }
+
+  // 5) Nothing fits: explain why
+  if (matches.length === 0) {
+    showNoMatch(result, minimum, moodMatches.length);
     return;
   }
+
+  // 6) Show this title, then move the counter to the next one
+  const pick = matches[nextMatch];
   const position = nextMatch + 1;
-  nextMatch = (nextMatch + 1) % matches.length;
+  nextMatch = nextMatch + 1;
+  if (nextMatch === matches.length) {
+    nextMatch = 0;   // after the last title, start again from the first
+  }
+
   const moodLabel = choice.parentElement.textContent.trim();
-  const score = minimum > 0 ? " · IMDb " + pick.rating.toFixed(1) + " ≥ " + minimum.toFixed(1) : "";
+  // Show the rating limit only when the visitor chose one
+  let limitText = "";
+  if (minimum > 0) {
+    limitText = "<span>Your limit: IMDb " + minimum.toFixed(1) + "+</span>";
+  }
+
   result.innerHTML = `
     <article class="tonight-pick">
-      <img src="${rootPath}assets/images/posters/${pick.id}.jpg" alt="${pick.title} poster">
-      <div><p class="pick-label">Match ${position} of ${matches.length}</p><h2>${pick.title}</h2>
-        <p class="card-meta">${pick.year} · ${pick.type} · ${pick.genre}${score}</p>
-        <p class="pick-reason"><strong>${moodLabel}.</strong> ${pick.moodNote || pick.summary}</p>
-        <button type="button" class="btn btn-outline" onclick="showDetails(${pick.id})">View details</button>
+      <img src="${posterPath(pick)}" alt="${pick.title} poster" width="342" height="513">
+      <div class="pick-text">
+        <p class="pick-mood">${moodLabel}</p>
+        <h2>${pick.title}</h2>
+        <p class="card-meta"><span>${pick.year}</span><span>${typeText(pick)}</span><span>${pick.genre}</span></p>
+        <p class="pick-rating"><i class="fa-solid fa-star" aria-hidden="true"></i> IMDb ${pick.rating.toFixed(1)}</p>
+        <p class="pick-note">${pick.moodNote || pick.summary}</p>
+        <p class="pick-count"><span>Match ${position} of ${matches.length}</span>${limitText}</p>
+        <button type="button" class="btn btn-outline" onclick="showDetails(${pick.id})">Details and my list</button>
       </div>
     </article>`;
+}
 
+// The message when no title fits. If only the rating is too high, offer "Try any rating".
+function showNoMatch(result, minimum, moodTitleCount) {
+  if (minimum > 0 && moodTitleCount > 0) {
+    result.innerHTML = `<div class="pick-empty"><h2>No match at IMDb ${minimum.toFixed(1)}+</h2>
+      <p>There are titles for this mood, but none with a rating this high.</p>
+      <button class="btn" type="button">Try any rating</button></div>`;
+    // The button removes only the rating limit; the mood and the type stay the same
+    result.querySelector("button").addEventListener("click", () => {
+      document.getElementById("match-rating").value = "0";
+      findMatch();
+      result.focus();
+    });
+  } else {
+    result.innerHTML = `<div class="pick-empty"><h2>No match this time</h2>
+      <p>Try another mood or choose "Movie or series".</p></div>`;
+  }
 }
 
 if (matchForm) {
@@ -320,11 +412,13 @@ if (matchForm) {
     select.addEventListener("change", findMatch);
   }
   matchForm.addEventListener("submit", event => {
-    event.preventDefault();
+    event.preventDefault();   // stop the page from reloading
     findMatch();
     document.getElementById("match-results").focus();
   });
 }
+
+
 // ---------- 3) DISCOVER: search and filtering ----------
 const discoverGrid = document.getElementById("discover-grid");
 
@@ -335,8 +429,11 @@ let currentPage = 1;       // the page the user is looking at (1, 2, 3 ...)
 // Make text easy to compare: lowercase and no accents (é becomes e, ç becomes c, İ and ı become i).
 // normalize("NFD") splits a letter and its accent, and the replace() removes the accent marks.
 function simplify(text) {
-  // The last replace() removes punctuation, so "wall-e" finds "WALL·E" and "queens" finds "Queen's".
-  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").toLowerCase().replace(/[^a-z0-9 ]/g, "");
+  let simple = text.normalize("NFD");                 // split letters and accents
+  simple = simple.replace(/[\u0300-\u036f]/g, "");     // remove the accents
+  simple = simple.replace(/ı/g, "i").toLowerCase();    // Turkish dotless ı, then lowercase
+  // Remove punctuation, so "wall-e" finds "WALL·E" and "queens" finds "Queen's"
+  return simple.replace(/[^a-z0-9 ]/g, "");
 }
 
 // Function that filters the list and shows it on the screen
@@ -370,30 +467,80 @@ function updateList() {
     // Platform: "any", or the platform must be in the title's platforms list
     const platformMatches = selectedPlatform === "any" || item.platforms.includes(selectedPlatform);
 
-    // 3) Duration filter: only movies have a runtime, so series are hidden when a duration is chosen.
-    let durationMatches = true;
-    if (selectedDuration !== "any") {
-      durationMatches = false;
-      if (item.type === "movie" && item.runtime) {
-        if (selectedDuration === "short") {
-          durationMatches = item.runtime < 90;                            // under 90 minutes
-        }
-        if (selectedDuration === "medium") {
-          durationMatches = item.runtime >= 90 && item.runtime <= 120;    // 90 to 120 minutes
-        }
-        if (selectedDuration === "long") {
-          durationMatches = item.runtime > 120;                           // over 120 minutes
-        }
-      }
-    }
+    // 3) Runtime filter (see durationFits below)
+    const durationMatches = durationFits(item, selectedDuration);
 
     // The title stays in the list only if all six checks are true.
     return typeMatches && genreMatches && nameMatches && durationMatches && ratingMatches && platformMatches;
   });
 
-  // Sorting: sort the results by the selected option
-  // sort((a, b) => ...): compares two items. If the result is negative, a goes first. If it is positive, b goes first.
-  const sortBy = document.getElementById("sort-select").value;
+  // 4) Sort the results by the option in the "Sort by" box
+  sortResults(results, document.getElementById("sort-select").value);
+
+  const totalPages = Math.ceil(results.length / pageSize);
+
+  if (results.length === 0) {
+    const emptyText = emptyMessage(selectedDuration, minimumRating, selectedPlatform);
+    discoverGrid.innerHTML = `<p class="empty-message">${emptyText}</p>`;
+  } else {
+    // Pages: with 25 cards per page, 60 results need 3 pages (Math.ceil rounds up).
+    // If the current page is too high (for example after a new search), go back to the last page.
+    if (currentPage > totalPages) {
+      currentPage = totalPages;
+    }
+    // slice(start, end): take only the results of the current page. Page 2 = results 25 to 49.
+    const start = (currentPage - 1) * pageSize;
+    discoverGrid.innerHTML = results.slice(start, start + pageSize).map(createCard).join("");
+  }
+  // The random button: in My list it picks only from my favorites that match the filters.
+  const pickButton = document.getElementById("discover-pick");
+  const inMyList = selectedType === "favorites";
+  if (inMyList) {
+    pickButton.querySelector("span").textContent = "Pick from my list";
+  } else {
+    pickButton.querySelector("span").textContent = "Surprise me";
+  }
+  // Pick only from the filtered list. With no results, the button is disabled.
+  pickButton.disabled = results.length === 0;
+  pickButton.onclick = () => surpriseMe(results);
+
+  let countText = results.length + " titles found";
+  if (results.length === 1) {
+    countText = "1 title found";
+  }
+  document.getElementById("result-count").textContent = countText;
+
+  // Explain why series disappear while a duration is selected.
+  document.getElementById("duration-note").hidden = selectedDuration === "any" || selectedType === "movie";
+
+  showPageButtons(totalPages);
+}
+
+// Runtime filter. Input: one title and the value of the runtime box ("any", "short", "medium" or "long").
+// Output: true if the title stays in the list, false if it is hidden.
+// Only movies have a runtime, so series are hidden when a runtime is chosen.
+// short = under 90 minutes, medium = 90 to 120 minutes, long = over 120 minutes.
+function durationFits(item, duration) {
+  // No runtime chosen: every title stays
+  if (duration === "any") {
+    return true;
+  }
+  // A runtime is chosen: series and titles without a runtime are hidden
+  if (item.type !== "movie" || !item.runtime) {
+    return false;
+  }
+  if (duration === "short") {
+    return item.runtime < 90;
+  }
+  if (duration === "medium") {
+    return item.runtime >= 90 && item.runtime <= 120;
+  }
+  return item.runtime > 120;   // "long"
+}
+
+// Sorts the results. sort((a, b) => ...) compares two titles:
+// a negative answer puts a first, a positive answer puts b first.
+function sortResults(results, sortBy) {
   if (sortBy === "rating") {
     results.sort((a, b) => b.rating - a.rating);            // higher rating first
   }
@@ -406,46 +553,23 @@ function updateList() {
   if (sortBy === "name") {
     results.sort((a, b) => a.title.localeCompare(b.title)); // alphabetical (A to Z)
   }
+}
 
-  if (results.length === 0) {
-    let emptyText = "No titles found. Please try a different filter.";
-    if (selectedType === "favorites" && favorites.length === 0) {
-      emptyText = "Your list is empty. Click the heart on a card to add it.";
-    }
-    if (selectedPlatform !== "any") {
-      emptyText = "No title on " + selectedPlatform + " matches these filters. Try another platform.";
-    }
-    if (minimumRating > 0) {
-      emptyText = "No title has IMDb " + minimumRating.toFixed(1) + " or higher with these filters. Try a lower rating.";
-    }
-    if (selectedDuration !== "any" && selectedType === "series") {
-      emptyText = "The duration filter works for movies only. Choose Any duration to see series.";
-    }
-    discoverGrid.innerHTML = `<p class="empty-message">${emptyText}</p>`;
-  } else {
-    // Pages: with 25 cards per page, 60 results need 3 pages (Math.ceil rounds up).
-    // If the current page is too high (for example after a new search), go back to the last page.
-    const totalPages = Math.ceil(results.length / pageSize);
-    if (currentPage > totalPages) {
-      currentPage = totalPages;
-    }
-    // slice(start, end): take only the results of the current page. Page 2 = results 25 to 49.
-    const start = (currentPage - 1) * pageSize;
-    discoverGrid.innerHTML = results.slice(start, start + pageSize).map(createCard).join("");
+// The text when no title fits. The most helpful message wins (the checks go from top to bottom).
+function emptyMessage(selectedDuration, minimumRating, selectedPlatform) {
+  if (selectedDuration !== "any" && selectedType === "series") {
+    return "The runtime filter works for movies only. Choose Any runtime to see series.";
   }
-  // When My list is open, pick only from the favorites that match the filters.
-  const pickButton = document.getElementById("discover-pick");
-  const inMyList = selectedType === "favorites";
-  pickButton.querySelector("span").textContent = inMyList ? "Pick from my list" : "Surprise me";
-  pickButton.disabled = inMyList && results.length === 0;
-  pickButton.onclick = () => surpriseMe(inMyList || minimumRating > 0 || selectedPlatform !== "any" ? results : titles);
-
-  document.getElementById("result-count").textContent = results.length + " titles found";
-
-  // Explain why series disappear while a duration is selected.
-  document.getElementById("duration-note").hidden = selectedDuration === "any" || selectedType === "movie";
-
-  showPageButtons(Math.ceil(results.length / pageSize));
+  if (minimumRating > 0) {
+    return "No title has IMDb " + minimumRating.toFixed(1) + " or higher with these filters. Try a lower rating.";
+  }
+  if (selectedPlatform !== "any") {
+    return "No title on " + selectedPlatform + " matches these filters. Try another platform.";
+  }
+  if (selectedType === "favorites" && favorites.length === 0) {
+    return "Your list is empty. Click the heart on a card to add it.";
+  }
+  return "No titles found. Please try a different filter.";
 }
 
 // Draws the page buttons: Previous, 1, 2, 3 ..., Next. With only one page there is nothing to show.
@@ -455,13 +579,33 @@ function showPageButtons(totalPages) {
     nav.innerHTML = "";
     return;
   }
-  let buttons = '<button type="button" class="page-btn" data-page="' + (currentPage - 1) + '"' + (currentPage === 1 ? " disabled" : "") + ' aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>';
+
+  const previousIcon = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
+  const nextIcon = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+
+  let buttons = arrowButton(currentPage - 1, previousIcon, "Previous page", currentPage === 1);
   for (let page = 1; page <= totalPages; page++) {
-    const isCurrent = page === currentPage;
-    buttons += '<button type="button" class="' + (isCurrent ? "page-btn active" : "page-btn") + '" data-page="' + page + '"' + (isCurrent ? ' aria-current="page"' : "") + ' aria-label="Page ' + page + '">' + page + "</button>";
+    buttons += numberButton(page);
   }
-  buttons += '<button type="button" class="page-btn" data-page="' + (currentPage + 1) + '"' + (currentPage === totalPages ? " disabled" : "") + ' aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>';
+  buttons += arrowButton(currentPage + 1, nextIcon, "Next page", currentPage === totalPages);
   nav.innerHTML = buttons;
+}
+
+// The Previous or Next button. It is disabled on the first or the last page.
+function arrowButton(page, icon, label, isDisabled) {
+  let disabledText = "";
+  if (isDisabled) {
+    disabledText = " disabled";
+  }
+  return `<button type="button" class="page-btn" data-page="${page}" aria-label="${label}"${disabledText}>${icon}</button>`;
+}
+
+// A button with a page number. The current page gets the "active" class.
+function numberButton(page) {
+  if (page === currentPage) {
+    return `<button type="button" class="page-btn active" data-page="${page}" aria-label="Page ${page}" aria-current="page">${page}</button>`;
+  }
+  return `<button type="button" class="page-btn" data-page="${page}" aria-label="Page ${page}">${page}</button>`;
 }
 
 // When a filter or the search changes: go back to page 1
@@ -484,16 +628,18 @@ if (discoverGrid) {
 
   // Refresh the list when the user changes something
   searchInput.addEventListener("input", resetList);
-  genreSelect.addEventListener("change", resetList);
-  document.getElementById("sort-select").addEventListener("change", resetList);
-  document.getElementById("duration-select").addEventListener("change", resetList);
-  document.getElementById("rating-select").addEventListener("change", resetList);
-  document.getElementById("platform-select").addEventListener("change", resetList);
+  // Each filter starts again from page 1.
+  for (const select of document.querySelectorAll(".filters select")) {
+    select.addEventListener("change", resetList);
+  }
 
   typeButtons.forEach(button => {
     button.addEventListener("click", () => {
-      typeButtons.forEach(b => b.classList.remove("selected"));
-      button.classList.add("selected");
+      typeButtons.forEach(b => {
+        const isSelected = b === button;
+        b.classList.toggle("selected", isSelected);
+        b.setAttribute("aria-pressed", String(isSelected));
+      });
       selectedType = button.dataset.type;
       resetList();
     });
@@ -552,38 +698,15 @@ function handleContactForm(event) {
 
   const subject = document.getElementById("subject").value.trim();
   const message = document.getElementById("message").value.trim();
-  document.getElementById("form-result").textContent = "Preview only — " + subject + ": " + message;
+  const name = document.getElementById("first-name").value.trim() + " " + document.getElementById("surname").value.trim();
+  // Nothing is sent: we only show the suggestion under the form.
+  document.getElementById("form-result").textContent = "Preview (not sent). " + name + " suggests " + subject + ": " + message;
 }
 
 if (contactForm) {
   contactForm.addEventListener("submit", handleContactForm);
-  contactForm.addEventListener("reset", () => { document.getElementById("form-result").textContent = ""; });
-}
-
-
-// ---------- 6) EYE-CATCHING EFFECTS ----------
-// a) The menu bar gets a shadow when the page is scrolled down.
-const navbar = document.querySelector(".navbar");
-
-window.addEventListener("scroll", () => {
-  // toggle: add the "scrolled" class if the page is scrolled more than 20 pixels, remove it if not
-  navbar.classList.toggle("scrolled", window.scrollY > 20);
-});
-
-// b) Sections appear softly when they come on the screen.
-// The first part of the page is skipped (:not(:first-child)), because it is already on the screen.
-const sections = document.querySelectorAll("main .section:not(:first-child)");
-
-// The observer watches the sections and tells us when one of them is on the screen
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");   // CSS moves the section into place
-    }
+  // The Clear button also removes the preview
+  contactForm.addEventListener("reset", () => {
+    document.getElementById("form-result").textContent = "";
   });
-});
-
-sections.forEach((section) => {
-  section.classList.add("reveal");   // start hidden (see style.css, section 24)
-  observer.observe(section);
-});
+}

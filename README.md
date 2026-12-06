@@ -10,7 +10,7 @@ You can also search 125 titles on the Discover page. Use filters, open the detai
 
 ## Open the website
 
-Download or copy the whole project folder. Open [index.html](index.html) in your browser. No install or build step is needed. You can also use a local web server.
+Download or copy the whole project folder. If you have the ZIP file, extract it first (right-click, Extract All). Do not open index.html from inside the ZIP: the styles and posters will be missing. Then open [index.html](index.html) in your browser. No install or build step is needed. You can also use a local web server.
 
 Google Fonts, Font Awesome and Google Maps need an internet connection. Posters are local files.
 
@@ -23,14 +23,17 @@ Google Fonts, Font Awesome and Google Maps need an internet connection. Posters 
 - assets/js/data.js: movie and series data
 - assets/images/: posters and TMDB logo
 - assets/icons/: site icon
+- [brief.md](brief.md): project purpose and course requirements
 
 ## How the design works
 
-The home page uses three posters to make a cinema ticket. Flexbox puts the posters next to each other. CSS rotates the side posters. JavaScript replaces the ticket with a matching title.
+The site looks like the printed programme of a small cinema. Thin lines, clear headings and the posters separate the parts of each page.
 
-The contact page uses two panels. On small screens, the panels are below each other. The back-to-top button is below the footer on phones, so it does not cover the text.
+The home page header has a paper cinema ticket with three posters. CSS Grid puts the posters next to each other. When you pick a mood, JavaScript replaces the ticket with one title: its poster, its name and a short watching note.
 
-The dark background feels like a small cinema. Ice blue marks the main actions. The light blue ticket looks like paper. Ratings use a soft gold star, so they do not compete with the buttons.
+Top rated is a numbered list, not a row of cards. Discover keeps a poster grid, because it is easy to scan.
+
+The site looks like a dark cinema: a black base, off-white text, red for important buttons and your choices, and green for favorites. A dark curtain opens on the home page, and posters move slowly on the walls behind the headings. On phones the menu opens with a button, and the back-to-top button is below the footer, so it does not cover the text.
 
 The website uses plain HTML, CSS and JavaScript. It has no framework or build tools.
 
@@ -42,5 +45,4 @@ Platform information is for Turkey and was checked in November 2026. It may chan
 
 ## Version
 
-2026-12-03-v5: refresh the ice-blue cinema ticket icon in every browser tab.
-
+2026-12-06-v8-review: fix mobile navigation, improve small-screen cards, keep random picks inside the filters, and share repeated CSS rules.

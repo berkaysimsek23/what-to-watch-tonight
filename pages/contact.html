@@ -4,99 +4,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Contact the What to Watch Tonight? project.">
+  <meta name="description" content="Suggest a movie or series for What to Watch Tonight?">
   <title>Contact | What to Watch Tonight?</title>
 
-  <link rel="icon" href="../assets/icons/favicon.svg?v=ice-ticket-v5" type="image/svg+xml">
+  <!-- Favicon: the small ticket icon on the browser tab -->
+  <link rel="icon" href="../assets/icons/favicon.svg?v=red-ticket-v8" type="image/svg+xml">
+  <!-- Google Fonts: Big Shoulders (headings), Schibsted Grotesk (text), Newsreader (watching notes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome: icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <!-- External CSS: the shared design file for the whole site -->
+  <link rel="stylesheet" href="../assets/css/style.css?v=redesign-8f">
 </head>
 <body data-root="../">
 
-  <!-- ========== NAVBAR ========== -->
+  <!-- ========== NAVBAR (same on every page, sticky at the top) ========== -->
   <header class="navbar">
-    <a href="../index.html" class="logo"><i class="fa-solid fa-film"></i> What to Watch Tonight?</a>
+    <a href="../index.html" class="logo"><img src="../assets/icons/favicon.svg" alt="" width="28" height="28"> What to Watch Tonight?</a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links menu-search menu-social" hidden>Menu</button>
-    <nav id="menu-links" class="nav-links">
+    <nav id="menu-links" class="nav-links" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../index.html#top-rated">Top rated</a>
       <a href="../index.html#how-it-works">How it works</a>
       <a href="discover.html">Discover</a>
       <a href="about.html">About</a>
-      <a href="contact.html" class="active">Contact</a>
+      <a href="contact.html" class="active" aria-current="page">Contact</a>
     </nav>
 
-    <form id="menu-search" class="nav-search" action="discover.html" method="get">
-      <input type="search" name="q" placeholder="Search..." aria-label="Search">
-      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <!-- Search box: sends the typed word to the Discover page -->
+    <form id="menu-search" class="nav-search" action="discover.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search titles or actors" aria-label="Search titles or actors">
+      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
     </form>
 
     <div id="menu-social" class="social-icons">
-      <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
     </div>
   </header>
 
   <main>
-    <section class="section" id="contact">
-      <h1>Contact</h1>
-      <p class="muted">To suggest a movie or series, use the email link below.</p>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="page-head">
+        <!-- Poster wall: decoration behind the header (aria-hidden: screen readers skip it) -->
+        <div class="poster-wall" aria-hidden="true">
+          <img src="../assets/images/posters/17.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/74.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/54.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/30.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/121.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/13.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/37.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/76.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/28.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/124.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/71.jpg" alt="" width="342" height="513">
+          <img src="../assets/images/posters/75.jpg" alt="" width="342" height="513">
+        </div>
+        <h1 id="contact-title">Suggest a title</h1>
+        <p class="lede">Know a movie or series that belongs on this list? Tell us the title, the mood it fits and why it is worth an evening.</p>
+      </div>
 
       <div class="contact-layout">
-        <!-- Left column: contact information -->
+        <!-- Left column: contact details with icons -->
         <article class="contact-info">
-          <h2>Get in touch</h2>
-          <p><i class="fa-solid fa-location-dot"></i> Haliç University, Eyüpsultan, Istanbul</p>
-          <!-- mailto: opens the email app when the link is clicked -->
-          <p><i class="fa-solid fa-envelope"></i> <a href="mailto:berkaygs006@gmail.com" class="mail-link">berkaygs006@gmail.com</a></p>
-          <p><i class="fa-solid fa-graduation-cap"></i> MIS2001 Web Design student project</p>
-          <p><i class="fa-brands fa-instagram"></i> Follow us on social media</p>
-          <!-- Help visitors describe a suggestion before opening their email app. -->
-          <div class="contact-note">
-            <h3>Have a story in mind?</h3>
-            <p>Tell us the title, the mood it fits and why it is worth an evening.</p>
-            <a class="btn btn-outline" href="mailto:berkaygs006@gmail.com">Send an email <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </div>
+          <h2>Contact details</h2>
+          <ul class="plain-list">
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Haliç University, Eyüpsultan, Istanbul</li>
+            <!-- mailto: opens the email app when the link is clicked -->
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:berkaygs006@gmail.com" class="mail-link">berkaygs006@gmail.com</a></li>
+            <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MIS2001 Web Design student project</li>
+            <li><i class="fa-brands fa-instagram" aria-hidden="true"></i> <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+          <h3>A good suggestion has</h3>
+          <ol class="tips">
+            <li>The title and the year</li>
+            <li>One of our four moods</li>
+            <li>One sentence on why, with no spoilers</li>
+          </ol>
         </article>
 
-        <!-- Right column: contact form -->
+        <!-- Right column: contact form (script.js → handleContactForm) -->
         <form class="contact-form" id="contact-form">
-          <p>Practice form for class. Preview your message here. Nothing is sent.</p>
+          <h2>Your suggestion</h2>
+          <p class="form-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Practice form for class: it shows a preview and sends nothing. To really send a suggestion, use the email link.</p>
           <div class="form-row">
             <div>
               <label for="first-name">Name</label>
-              <input type="text" id="first-name" required>
+              <input type="text" id="first-name" autocomplete="given-name" required>
             </div>
             <div>
               <label for="surname">Surname</label>
-              <input type="text" id="surname" required>
+              <input type="text" id="surname" autocomplete="family-name" required>
             </div>
           </div>
 
-          <label for="subject">Subject</label>
-          <input type="text" id="subject" required>
+          <label for="subject">Movie or series title</label>
+          <input type="text" id="subject" placeholder="For example: Amélie (2001)" required>
 
-          <label for="message">Message</label>
+          <label for="message">Why should we watch it?</label>
           <textarea id="message" rows="5" required></textarea>
 
           <div class="form-buttons">
-            <button type="submit" class="btn">Preview message</button>
+            <button type="submit" class="btn">Preview suggestion</button>
             <button type="reset" class="btn btn-outline">Clear</button>
           </div>
 
-          <!-- JavaScript writes the result in this paragraph (script.js → handleContactForm) -->
+          <!-- JavaScript writes the preview in this paragraph -->
           <p id="form-result" role="status"></p>
         </form>
       </div>
     </section>
 
     <!-- Map: an iframe embeds content from another site (Google Maps) into the page -->
-    <section class="section" id="map">
-      <h2>Find us on the map</h2>
+    <section class="section map-section" id="map" aria-labelledby="map-title">
+      <h2 id="map-title">Find us</h2>
+      <p>Haliç University, Eyüpsultan, Istanbul.</p>
       <iframe
         class="map"
         title="Map showing Haliç University"
@@ -106,38 +132,40 @@
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
+  <!-- ========== FOOTER (same on every page) ========== -->
   <footer class="footer">
     <div class="footer-columns">
       <div>
-        <h4><i class="fa-solid fa-film"></i> What to Watch Tonight?</h4>
-        <p>A movie and TV series guide.</p>
+        <p class="footer-title"><img src="../assets/icons/favicon.svg" alt="" width="24" height="24"> What to Watch Tonight?</p>
+        <p>A short, hand-picked list of movies and series for your evening.</p>
       </div>
       <div>
-        <h4>Quick links</h4>
+        <h2>Pages</h2>
         <a href="../index.html">Home</a>
         <a href="discover.html">Discover</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </div>
       <div>
-        <h4>Contact</h4>
-        <p><i class="fa-solid fa-location-dot"></i> Haliç University, Istanbul</p>
-        <p><i class="fa-solid fa-graduation-cap"></i> MIS2001 Web Design student project</p>
+        <h2>Contact</h2>
+        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Haliç University, Istanbul</p>
+        <p><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MIS2001 Web Design student project</p>
       </div>
     </div>
     <!-- TMDB credit: the posters come from TMDB, and this text is required by their terms of use -->
     <div class="tmdb-credit">
-      <img src="../assets/images/tmdb-logo.svg" alt="TMDB logo">
-      <span>Posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+      <img src="../assets/images/tmdb-logo.svg" alt="TMDB logo" width="80" height="12">
+      <p>Posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Ratings are IMDb user ratings.</p>
     </div>
-    <p class="footer-bottom">&copy; 2026 What to Watch Tonight? &middot; Student project</p>
+    <p class="footer-bottom">&copy; 2026 What to Watch Tonight? Student project.</p>
+    <!-- The site name, very big, like the name on a cinema building -->
+    <p class="footer-wordmark" aria-hidden="true">What to Watch Tonight?</p>
   </footer>
 
   <!-- Back-to-top button: appears when the page is scrolled down (script.js) -->
-  <button class="top-btn" id="top-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <button class="top-btn" id="top-btn" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
-  <script src="../assets/js/data.js"></script>
-  <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/data.js?v=redesign-8f"></script>
+  <script src="../assets/js/script.js?v=redesign-8f"></script>
 </body>
 </html>
