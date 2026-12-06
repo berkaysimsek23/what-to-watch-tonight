@@ -11,22 +11,26 @@ const rootPath = document.body.dataset.root || "";
 
 // ---------- MENU: open and close the menu on small screens ----------
 const menuToggle = document.querySelector(".menu-toggle");
+const navbar = document.querySelector(".navbar");
 menuToggle.hidden = false;   // without JavaScript the button stays hidden and the links stay visible
+navbar.classList.add("menu-closed");   // the menu starts closed (CSS hides it on small screens)
 
 menuToggle.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
   if (isOpen) {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.textContent = "Menu";
+    navbar.classList.add("menu-closed");
   } else {
     menuToggle.setAttribute("aria-expanded", "true");
     menuToggle.textContent = "Close";
+    navbar.classList.remove("menu-closed");
   }
 });
 
 // Close the menu after a link is chosen.
 document.getElementById("menu-links").addEventListener("click", event => {
-  if (event.target.closest("a") && menuToggle.getAttribute("aria-expanded") === "true") {
+  if (event.target.tagName === "A" && menuToggle.getAttribute("aria-expanded") === "true") {
     menuToggle.click();
   }
 });
@@ -426,14 +430,30 @@ let selectedType = "all"; // "all", "movie", "series" or "favorites" (My list)
 const pageSize = 25;       // number of cards on one page
 let currentPage = 1;       // the page the user is looking at (1, 2, 3 ...)
 
-// Make text easy to compare: lowercase and no accents (é becomes e, ç becomes c, İ and ı become i).
-// normalize("NFD") splits a letter and its accent, and the replace() removes the accent marks.
+// Special letters and the plain letter we use instead (Turkish letters and the accents in our names)
+const plainLetters = {
+  "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u",
+  "â": "a", "î": "i", "û": "u",
+  "á": "a", "à": "a", "ä": "a", "å": "a",
+  "é": "e", "è": "e", "ê": "e", "ë": "e",
+  "í": "i", "ó": "o", "ō": "o", "ú": "u",
+  "ñ": "n", "ń": "n"
+};
+
+// Make text easy to compare: small letters, no accents, no punctuation.
+// So "icerde" finds "İçerde", "leon" finds "Léon" and "wall-e" finds "WALL·E".
 function simplify(text) {
-  let simple = text.normalize("NFD");                 // split letters and accents
-  simple = simple.replace(/[\u0300-\u036f]/g, "");     // remove the accents
-  simple = simple.replace(/ı/g, "i").toLowerCase();    // Turkish dotless ı, then lowercase
-  // Remove punctuation, so "wall-e" finds "WALL·E" and "queens" finds "Queen's"
-  return simple.replace(/[^a-z0-9 ]/g, "");
+  const lower = text.toLowerCase();
+  let simple = "";
+  for (const letter of lower) {
+    if (plainLetters[letter]) {
+      simple += plainLetters[letter];      // a special letter: use the plain one
+    } else if ("abcdefghijklmnopqrstuvwxyz0123456789 ".includes(letter)) {
+      simple += letter;                    // a normal letter, a number or a space: keep it
+    }
+    // anything else (' - : · and the dot of İ) is left out
+  }
+  return simple;
 }
 
 // Function that filters the list and shows it on the screen

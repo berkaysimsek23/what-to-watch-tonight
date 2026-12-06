@@ -10,8 +10,7 @@
 /* ---------- 1) COLOURS, FONTS AND BASIC SETTINGS ---------- */
 /* CSS variables: we write a colour once and use its name everywhere. */
 :root {
-  --bg: #101113;          /* almost black: the page */
-  --bg-rgb: 16, 17, 19;   /* the same colour as numbers, for see-through layers */
+  --bg: #101113;          /* almost black: the page. rgba(16, 17, 19, 0.7) below = this colour, 70% visible */
   --bg-raised: #1b1d20;   /* dark grey: cards, the detail window */
   --surface: #24272b;     /* a little lighter: inputs and hover rows */
   --line: #2c2f34;        /* thin lines between parts */
@@ -165,8 +164,8 @@ main > .section:first-child { border-top: none; }
   content: "";
   z-index: -1;
   background:
-    linear-gradient(to top, var(--bg), rgba(var(--bg-rgb), 0) 35%),
-    linear-gradient(to right, var(--bg) 40%, rgba(var(--bg-rgb), 0.7) 62%, rgba(var(--bg-rgb), 0.25));
+    linear-gradient(to top, var(--bg), rgba(16, 17, 19, 0) 35%),
+    linear-gradient(to right, var(--bg) 40%, rgba(16, 17, 19, 0.7) 62%, rgba(16, 17, 19, 0.25));
 }
 
 /* The heading and first sentence of Discover, About and Contact */
@@ -204,7 +203,7 @@ main > .section:first-child { border-top: none; }
   align-items: center;
   gap: 24px;
   padding: 12px max(24px, calc((100% - var(--page-width)) / 2 + 24px));
-  background: rgba(var(--bg-rgb), 0.92);
+  background: rgba(16, 17, 19, 0.92);
   border-bottom: 1px solid var(--line);
 }
 
@@ -420,7 +419,7 @@ select:hover { border-color: var(--text); }
   gap: 12px;
   min-height: 60px;
   padding: 12px 16px;
-  background: rgba(var(--bg-rgb), 0.85);
+  background: rgba(16, 17, 19, 0.85);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   font-weight: 600;
@@ -710,7 +709,7 @@ a.rating { color: var(--red-text); }
 /* The band behind Mystery Night: a big, dark poster, like a cinema screen */
 .spotlight::before {
   background:
-    linear-gradient(to right, rgba(var(--bg-rgb), 0.7), rgba(var(--bg-rgb), 0.95) 60%),
+    linear-gradient(to right, rgba(16, 17, 19, 0.7), rgba(16, 17, 19, 0.95) 60%),
     url("../images/posters/60.jpg") center 30% / cover;
 }
 
@@ -752,9 +751,8 @@ a.rating { color: var(--red-text); }
 
 .steps li { border-top: 2px solid var(--ink); padding-top: 16px; }
 
-/* The browser counts the items of an <ol>; ::before writes the number */
-.steps li::before {
-  content: counter(list-item);
+/* The big step number (1, 2, 3) is written in the HTML */
+.step-number {
   display: block;
   font-family: var(--font-display);
   font-weight: 800;
@@ -911,7 +909,7 @@ a.rating { color: var(--red-text); }
   right: 8px;
   width: 40px;
   height: 40px;
-  background: rgba(var(--bg-rgb), 0.8);
+  background: rgba(16, 17, 19, 0.8);
   color: var(--text);
   border: 1px solid transparent;
   border-radius: 50%;
@@ -1315,8 +1313,11 @@ a.rating { color: var(--red-text); }
     cursor: pointer;
   }
 
-  /* While the menu is closed, hide everything after the Menu button */
-  .menu-toggle:not([hidden])[aria-expanded="false"] ~ * { display: none; }
+  /* While the menu is closed, hide the links, the search and the icons.
+     JavaScript adds the class "menu-closed", so without JavaScript everything stays visible. */
+  .menu-closed .nav-links,
+  .menu-closed .nav-search,
+  .menu-closed .social-icons { display: none; }
 
   .nav-links { flex-basis: 100%; flex-direction: column; gap: 0; }
   .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -1329,7 +1330,7 @@ a.rating { color: var(--red-text); }
   .hero, .top-rated { grid-template-columns: 1fr; gap: 40px; }
   .hero h1 { max-width: 16ch; }
   .hero-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .hero::after { background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0.92), rgba(var(--bg-rgb), 0.75) 55%, var(--bg)); }
+  .hero::after { background: linear-gradient(to bottom, rgba(16, 17, 19, 0.92), rgba(16, 17, 19, 0.75) 55%, var(--bg)); }
   .cinema-ticket { margin: 0 auto; }
   .section-intro { position: static; }
   .filter-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1344,7 +1345,7 @@ a.rating { color: var(--red-text); }
   .menu-toggle:not([hidden]) { padding: 0 14px; }
 
   .poster-wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .page-head::after { background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0.75), var(--bg)); }
+  .page-head::after { background: linear-gradient(to bottom, rgba(16, 17, 19, 0.75), var(--bg)); }
 
   .spotlight, .contact-layout, .footer-columns { grid-template-columns: 1fr; gap: 32px; }
   .spotlight { padding: 64px 0; }
