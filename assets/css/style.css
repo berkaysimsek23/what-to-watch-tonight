@@ -202,6 +202,9 @@ main > .section:first-child { border-top: none; }
   display: flex;             /* FLEXBOX: logo, links, search and icons in one row */
   align-items: center;
   gap: 24px;
+  /* The dark bar is full width, but the links line up with the page text.
+     Side space = half of the empty space next to the 1200 px page + 24 px, and never less than 24 px.
+     Example: page 1400 px wide -> (1400 - 1200) / 2 + 24 = 124 px. (On phones, section 18 sets 16 px.) */
   padding: 12px max(24px, calc((100% - var(--page-width)) / 2 + 24px));
   background: rgba(16, 17, 19, 0.92);
   border-bottom: 1px solid var(--line);
