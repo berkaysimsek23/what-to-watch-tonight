@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Contact the What to Watch Tonight? project.">
+  <title>Contact | What to Watch Tonight?</title>
+
+  <link rel="icon" href="../assets/icons/favicon.svg?v=ice-ticket-v5" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../">
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar">
+    <a href="../index.html" class="logo"><i class="fa-solid fa-film"></i> What to Watch Tonight?</a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links menu-search menu-social" hidden>Menu</button>
+    <nav id="menu-links" class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#top-rated">Top rated</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="discover.html">Discover</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <form id="menu-search" class="nav-search" action="discover.html" method="get">
+      <input type="search" name="q" placeholder="Search..." aria-label="Search">
+      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
+    <div id="menu-social" class="social-icons">
+      <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="contact">
+      <h1>Contact</h1>
+      <p class="muted">To suggest a movie or series, use the email link below.</p>
+
+      <div class="contact-layout">
+        <!-- Left column: contact information -->
+        <article class="contact-info">
+          <h2>Get in touch</h2>
+          <p><i class="fa-solid fa-location-dot"></i> Haliç University, Eyüpsultan, Istanbul</p>
+          <!-- mailto: opens the email app when the link is clicked -->
+          <p><i class="fa-solid fa-envelope"></i> <a href="mailto:berkaygs006@gmail.com" class="mail-link">berkaygs006@gmail.com</a></p>
+          <p><i class="fa-solid fa-graduation-cap"></i> MIS2001 Web Design student project</p>
+          <p><i class="fa-brands fa-instagram"></i> Follow us on social media</p>
+          <!-- Help visitors describe a suggestion before opening their email app. -->
+          <div class="contact-note">
+            <h3>Have a story in mind?</h3>
+            <p>Tell us the title, the mood it fits and why it is worth an evening.</p>
+            <a class="btn btn-outline" href="mailto:berkaygs006@gmail.com">Send an email <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- Right column: contact form -->
+        <form class="contact-form" id="contact-form">
+          <p>Practice form for class. Preview your message here. Nothing is sent.</p>
+          <div class="form-row">
+            <div>
+              <label for="first-name">Name</label>
+              <input type="text" id="first-name" required>
+            </div>
+            <div>
+              <label for="surname">Surname</label>
+              <input type="text" id="surname" required>
+            </div>
+          </div>
+
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" required></textarea>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn">Preview message</button>
+            <button type="reset" class="btn btn-outline">Clear</button>
+          </div>
+
+          <!-- JavaScript writes the result in this paragraph (script.js → handleContactForm) -->
+          <p id="form-result" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Map: an iframe embeds content from another site (Google Maps) into the page -->
+    <section class="section" id="map">
+      <h2>Find us on the map</h2>
+      <iframe
+        class="map"
+        title="Map showing Haliç University"
+        src="https://www.google.com/maps?q=Hali%C3%A7+%C3%9Cniversitesi+Istanbul&output=embed"
+        loading="lazy">
+      </iframe>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-columns">
+      <div>
+        <h4><i class="fa-solid fa-film"></i> What to Watch Tonight?</h4>
+        <p>A movie and TV series guide.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <a href="../index.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Haliç University, Istanbul</p>
+        <p><i class="fa-solid fa-graduation-cap"></i> MIS2001 Web Design student project</p>
+      </div>
+    </div>
+    <!-- TMDB credit: the posters come from TMDB, and this text is required by their terms of use -->
+    <div class="tmdb-credit">
+      <img src="../assets/images/tmdb-logo.svg" alt="TMDB logo">
+      <span>Posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    </div>
+    <p class="footer-bottom">&copy; 2026 What to Watch Tonight? &middot; Student project</p>
+  </footer>
+
+  <!-- Back-to-top button: appears when the page is scrolled down (script.js) -->
+  <button class="top-btn" id="top-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

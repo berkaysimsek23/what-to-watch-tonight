@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A blue cinema ticket with three film frames. -->
+  <rect width="64" height="64" rx="14" fill="#101823"/>
+  <path d="M12 13 H52 Q57 13 57 18 V25 A7 7 0 0 0 57 39 V46 Q57 51 52 51 H12 Q7 51 7 46 V39 A7 7 0 0 0 7 25 V18 Q7 13 12 13 Z" fill="#91d5f5"/>
+  <path d="M18 25 H25 V39 H18 Z M29 25 H36 V39 H29 Z M40 25 H47 V39 H40 Z" fill="#101823"/>
+</svg>
