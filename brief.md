@@ -87,16 +87,17 @@ All code is in `assets/js/script.js` (plain JavaScript, no libraries).
 ## 9. Folder structure and how to run
 
 ```
-index.html, brief.md, README.md
+what-to-watch-tonight/
+index.html, brief.md, readme.md, team-members.txt
 pages/discover.html, pages/about.html, pages/contact.html
 assets/css/style.css
 assets/js/script.js
 assets/js/data.js
 assets/icons/favicon.svg
-assets/images/ (TMDB logo and posters/ with 125 posters)
+assets/images/ (TMDB logo and posters/ with 125 posters: poster-1.jpg, poster-2.jpg ...)
 ```
 
-All links are relative, so the folder works on any computer. Open `index.html` in a browser. **An internet connection is needed** for Google Fonts, Font Awesome and the Google Maps `<iframe>`; posters are local files.
+File names are short, lowercase English words with hyphens, and they start with a letter. All links are relative, so the folder works on any computer. Open `index.html` in a browser. **An internet connection is needed** for Google Fonts, Font Awesome and the Google Maps `<iframe>`; posters are local files.
 
 ## 10. Limits
 

@@ -81,9 +81,9 @@ function typeText(item) {
   return item.seasons + " seasons";
 }
 
-// The path of a poster: each poster is named with the id of the title (posters/21.jpg)
+// The path of a poster: each poster is named with the id of the title (posters/poster-21.jpg)
 function posterPath(item) {
-  return rootPath + "assets/images/posters/" + item.id + ".jpg";
+  return rootPath + "assets/images/posters/poster-" + item.id + ".jpg";
 }
 
 
@@ -718,9 +718,20 @@ function handleContactForm(event) {
 
   const subject = document.getElementById("subject").value.trim();
   const message = document.getElementById("message").value.trim();
-  const name = document.getElementById("first-name").value.trim() + " " + document.getElementById("surname").value.trim();
+  const firstName = document.getElementById("first-name").value.trim();
+  const surname = document.getElementById("surname").value.trim();
+  const result = document.getElementById("form-result");
+
+  // trim() removes the spaces. If a field is empty now, show a message instead of the preview.
+  if (firstName === "" || surname === "" || subject === "" || message === "") {
+    result.textContent = "Please fill in all fields.";
+    result.classList.add("error");
+    return;
+  }
+
   // Nothing is sent: we only show the suggestion under the form.
-  document.getElementById("form-result").textContent = "Preview (not sent). " + name + " suggests " + subject + ": " + message;
+  result.classList.remove("error");
+  result.textContent = "Preview (not sent). " + firstName + " " + surname + " suggests " + subject + ": " + message;
 }
 
 if (contactForm) {

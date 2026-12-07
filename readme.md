@@ -21,13 +21,12 @@ Google Fonts, Font Awesome and Google Maps need an internet connection. Posters 
 - assets/css/style.css: shared design
 - assets/js/script.js: page actions
 - assets/js/data.js: movie and series data
-- assets/images/: posters and TMDB logo
+- assets/images/: TMDB logo and posters (poster-1.jpg, poster-2.jpg ...)
 - assets/icons/: site icon
 - [brief.md](brief.md): project purpose and course requirements
+- team-members.txt: the names of the team members
 
 ## How the design works
-
-The site looks like the printed programme of a small cinema. Thin lines, clear headings and the posters separate the parts of each page.
 
 The home page header has a paper cinema ticket with three posters. CSS Grid puts the posters next to each other. When you pick a mood, JavaScript replaces the ticket with one title: its poster, its name and a short watching note.
 
@@ -45,4 +44,4 @@ Platform information is for Turkey and was checked in November 2026. It may chan
 
 ## Version
 
-2026-12-06-v8-review: fix mobile navigation, improve small-screen cards, keep random picks inside the filters, and share repeated CSS rules.
+2026-12-07: short lowercase English file names (poster-1.jpg, readme.md), and the contact form does not accept empty fields.
