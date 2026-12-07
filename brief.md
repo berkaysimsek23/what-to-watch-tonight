@@ -45,12 +45,12 @@ The navigation bar is the same on all pages. It links to the other pages and to 
 
 All code is in `assets/js/script.js` (plain JavaScript, no libraries).
 
-- **Mood recommendation (home page form):** the visitor chooses one of four moods (*Make me laugh*, *Keep me guessing*, *Take me on an adventure*, *Keep me on edge*), a watch type (movie or series) and a minimum IMDb rating. `findMatch()` selects the titles whose genres fit the mood, filters them, sorts them by rating and shows one. Pressing the mood again (or "Show another match") shows the next title. If no title fits the rating, a "Try any rating" button keeps the other choices and searches again.
-- **Title-specific watching tip:** every title that can be suggested has its own short, spoiler-free tip (`moodNote` in `assets/js/data.js`).
-- **Discover filters:** `updateList()` filters the list by title or actor name, genre, runtime, platform and minimum IMDb rating, sorts it, and shows 25 titles per page with page buttons.
+- **Mood recommendation (home page form):** the visitor chooses one of six moods (*Make me laugh*, *Keep me guessing*, *Take me on an adventure*, *Keep me on edge*, *Make me think*, *Touch my heart*). Every title has its own one or two moods (the `moods` field in `data.js`), so every title can be suggested, a watch type (movie or series) and a minimum IMDb rating. `findMatch()` selects the titles whose `moods` list has the chosen mood, filters them, sorts them by rating and shows one. Pressing the mood again (or "Show another match") shows the next title. If no title fits the rating, a "Try any rating" button keeps the other choices and searches again.
+- **Title-specific watching tip:** all 125 titles have their own short, spoiler-free tip (`moodNote` in `assets/js/data.js`).
+- **Discover filters:** `updateList()` filters the list by title or actor name, mood, genre, runtime, platform and minimum IMDb rating, sorts it, and shows 25 titles per page with page buttons.
 - **My list:** a heart button on every card saves favorites in the browser (`localStorage`). "My list" shows only the favorites.
 - **Surprise me:** opens a random title.
-- **Detail window:** a `<dialog>` with the summary, runtime and age rating, cast, a fun fact (for some titles), the streaming platforms in Turkey (with links) and a trailer search link.
+- **Detail window:** a `<dialog>` with the summary, the title's moods and its watching tip, runtime and age rating, cast, a fun fact (for some titles), the streaming platforms in Turkey (with links) and a trailer search link.
 - **Contact form:** `handleContactForm()` reads the form and shows a preview on the page. Nothing is sent, because the project has no back-end.
 - **Mobile menu and back-to-top button.**
 

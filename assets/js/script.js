@@ -175,6 +175,16 @@ const platformLinks = {
   "TOD": "https://www.todtv.com.tr"
 };
 
+// The names of the six moods, as the visitor sees them (the keys are the values in data.js)
+const moodNames = {
+  Comedy: "Make me laugh",
+  Mystery: "Keep me guessing",
+  Adventure: "Take me on an adventure",
+  Thriller: "Keep me on edge",
+  Think: "Make me think",
+  Heart: "Touch my heart"
+};
+
 // ---------- 1b) DETAIL WINDOW: opens when a card is clicked ----------
 // Input: the id of the clicked title. It shows the summary, the cast and the platforms to watch on.
 function showDetails(id) {
@@ -218,6 +228,9 @@ function showDetails(id) {
     didYouKnow = '<h3>Did you know?</h3><p class="did-you-know">' + item.fact + "</p>";
   }
 
+  // The moods of this title, each one in a span (the same look as the year and genre line)
+  const moodList = item.moods.map(mood => "<span>" + moodNames[mood] + "</span>").join("");
+
   // 4) Is it in my list? The button text and colour depend on it.
   const isFavorite = favorites.includes(item.id);
   let listButtonClass = "btn list-action";
@@ -234,6 +247,10 @@ function showDetails(id) {
 
       <h3>Summary</h3>
       <p>${item.summary}</p>
+
+      <h3>Tonight's mood</h3>
+      <p class="card-meta">${moodList}</p>
+      <p class="pick-note">${item.moodNote}</p>
 
       ${beforeYouWatch}
 
@@ -304,14 +321,6 @@ if (topRatedGrid) {
 // ---------- 2b) HOME: the mood form ----------
 const matchForm = document.getElementById("match-form");
 
-// Which genres fit each mood
-const moodGenres = {
-  Comedy: ["Comedy"],
-  Mystery: ["Mystery"],
-  Adventure: ["Action", "Fantasy", "Adventure"],
-  Thriller: ["Thriller", "Horror"]
-};
-
 let previousFilters = "";   // the choices of the last search, as one text
 let nextMatch = 0;          // which title of the list we show next (0 = the first)
 
@@ -330,10 +339,11 @@ function findMatch() {
   const result = document.getElementById("match-results");
 
   // 2) Titles of this mood (and of the chosen type), then only the ones with a high enough rating
+  // Every title has its own list of moods in data.js, for example moods: ["Heart", "Think"]
   const moodMatches = titles.filter(item => {
-    const genreFits = moodGenres[mood].includes(item.genre);
+    const moodFits = item.moods.includes(mood);
     const typeFits = type === "all" || item.type === type;
-    return genreFits && typeFits;
+    return moodFits && typeFits;
   });
   const matches = moodMatches.filter(item => item.rating >= minimum);
   matches.sort((a, b) => b.rating - a.rating);   // highest rating first
@@ -459,6 +469,7 @@ function simplify(text) {
 // Function that filters the list and shows it on the screen
 function updateList() {
   const searchText = simplify(document.getElementById("search-input").value.trim());
+  const selectedMood = document.getElementById("mood-select").value;
   const selectedGenre = document.getElementById("genre-select").value;
   const selectedDuration = document.getElementById("duration-select").value;
   const minimumRating = Number(document.getElementById("rating-select").value);   // 0 means "any rating"
@@ -475,7 +486,9 @@ function updateList() {
       typeMatches = favorites.includes(item.id);
     }
 
-    // 2) Genre and search box
+    // 2) Mood, genre and search box
+    // Mood: "all", or the mood must be in the title's moods list (the same check as on the home page)
+    const moodMatches = selectedMood === "all" || item.moods.includes(selectedMood);
     const genreMatches = selectedGenre === "all" || item.genre === selectedGenre;
     // The search looks at the title and also at the names in the cast, so "tom hardy" finds his titles.
     const nameMatches = simplify(item.title).includes(searchText) ||
@@ -490,8 +503,8 @@ function updateList() {
     // 3) Runtime filter (see durationFits below)
     const durationMatches = durationFits(item, selectedDuration);
 
-    // The title stays in the list only if all six checks are true.
-    return typeMatches && genreMatches && nameMatches && durationMatches && ratingMatches && platformMatches;
+    // The title stays in the list only if all seven checks are true.
+    return typeMatches && moodMatches && genreMatches && nameMatches && durationMatches && ratingMatches && platformMatches;
   });
 
   // 4) Sort the results by the option in the "Sort by" box

@@ -15,7 +15,7 @@
   <!-- Font Awesome: icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <!-- External CSS: the shared design file for the whole site -->
-  <link rel="stylesheet" href="../assets/css/style.css?v=redesign-8j">
+  <link rel="stylesheet" href="../assets/css/style.css?v=redesign-8o">
 </head>
 <body data-root="../">
 
@@ -84,6 +84,17 @@
         </div>
 
         <div class="filter-row">
+          <label class="field field-wide">Mood
+            <select id="mood-select">
+              <option value="all">Any mood</option>
+              <option value="Comedy">Make me laugh</option>
+              <option value="Mystery">Keep me guessing</option>
+              <option value="Adventure">Take me on an adventure</option>
+              <option value="Thriller">Keep me on edge</option>
+              <option value="Think">Make me think</option>
+              <option value="Heart">Touch my heart</option>
+            </select>
+          </label>
           <label class="field">Genre
             <select id="genre-select">
               <option value="all">All genres</option>
@@ -106,9 +117,9 @@
           <label class="field">Runtime
             <select id="duration-select">
               <option value="any">Any runtime</option>
-              <option value="short">Under 90 minutes</option>
-              <option value="medium">90–120 minutes</option>
-              <option value="long">Over 120 minutes</option>
+              <option value="short">Under 90 min</option>
+              <option value="medium">90–120 min</option>
+              <option value="long">Over 120 min</option>
             </select>
           </label>
           <label class="field">Platform
@@ -133,7 +144,7 @@
               <option value="9.0">9.0+</option>
             </select>
           </label>
-          <label class="field">Sort by
+          <label class="field field-sort">Sort by
             <select id="sort-select">
               <option value="default">List order</option>
               <option value="rating">Highest rating</option>
@@ -201,7 +212,7 @@
   <!-- Back-to-top button: appears when the page is scrolled down (script.js) -->
   <button class="top-btn" id="top-btn" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
-  <script src="../assets/js/data.js?v=redesign-8j"></script>
-  <script src="../assets/js/script.js?v=redesign-8j"></script>
+  <script src="../assets/js/data.js?v=redesign-8o"></script>
+  <script src="../assets/js/script.js?v=redesign-8o"></script>
 </body>
 </html>

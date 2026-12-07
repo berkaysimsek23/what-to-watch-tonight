@@ -396,7 +396,7 @@ select:hover { border-color: var(--text); }
   margin-bottom: 8px;
 }
 
-/* GRID: the four mood buttons in two columns */
+/* GRID: the six mood buttons in two columns (three rows) */
 .moods {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -840,11 +840,13 @@ a.rating { color: var(--red-text); }
 
 .filter-row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   align-items: end;
 }
 
+/* The mood box is two columns wide, so long names like "Take me on an adventure" fit */
+.field-wide { grid-column: span 2; }
 .field { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
 .field select { background: var(--bg); }
 
@@ -1358,6 +1360,8 @@ a.rating { color: var(--red-text); }
 
   .filters { padding: 16px; }
   .filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* On phones, Sort and Surprise me take a full row, so the button text stays on one line */
+  .field-sort, #discover-pick { grid-column: 1 / -1; }
   .card-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 32px 16px; }
   .contact-form { padding: 20px; }
 

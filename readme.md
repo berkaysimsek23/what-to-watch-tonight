@@ -44,4 +44,4 @@ Platform information is for Turkey and was checked in November 2026. It may chan
 
 ## Version
 
-2026-12-07: short lowercase English file names (poster-1.jpg, readme.md), and the contact form does not accept empty fields.
+2026-12-07: two new moods (Make me think, Touch my heart); every title has its own one or two moods, so all 125 titles can be suggested; Discover has a mood filter and the detail window shows the moods and the tip; short lowercase English file names (poster-1.jpg, readme.md); the contact form does not accept empty fields.
